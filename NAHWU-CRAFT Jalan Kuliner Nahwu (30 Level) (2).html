@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAHWU-CRAFT: Jalan Kuliner Nahwu — 30 Level</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka/Nunito (Cartoon UI) & Noto Naskh Arabic (Clear RTL Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --font-ui: 'Nunito', sans-serif;
+            --font-title: 'Fredoka', sans-serif;
+            --font-arabic: 'Noto Naskh Arabic', serif;
+            --outline: #3f2b1d;
+        }
+        body {
+            font-family: var(--font-ui);
+            /* Bright pastel meadow green grass background with subtle lawn stripes */
+            background:
+                repeating-linear-gradient(
+                    45deg,
+                    #a3e635 0px,
+                    #a3e635 34px,
+                    #98db2d 34px,
+                    #98db2d 68px
+                );
+            min-height: 100vh;
+            color: #3f2b1d;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-title {
+            font-family: var(--font-title);
+        }
+        .arabic-text {
+            font-family: var(--font-arabic);
+            direction: rtl;
+            unicode-bidi: isolate;
+            line-height: 1.75;
+        }
+
+        /* Thick-outlined cozy cartoon HUD pills & cards */
+        .cartoon-box {
+            border: 3px solid var(--outline);
+            box-shadow: 0 5px 0 0 var(--outline);
+        }
+        .cartoon-pill {
+            border: 3px solid var(--outline);
+            box-shadow: 0 3px 0 0 rgba(63, 43, 29, 0.85);
+            background: linear-gradient(180deg, #5a4030 0%, #3d2a1e 100%);
+            color: #fff;
+        }
+        .cartoon-btn {
+            border: 3px solid var(--outline);
+            box-shadow: 0 4px 0 0 var(--outline);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+        }
+        .cartoon-btn:hover:not(:disabled) {
+            filter: brightness(1.06);
+        }
+        .cartoon-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 0 var(--outline);
+        }
+
+        /* Cream walking path inside each district */
+        .cream-path {
+            background: #fef3c7;
+            border: 3px solid #d6b97a;
+            background-image: radial-gradient(#e7d099 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+
+        /* Isometric cozy food stall node */
+        .stall-node {
+            border: 3px solid var(--outline);
+            box-shadow: 0 6px 0 0 var(--outline);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            position: relative;
+        }
+        .stall-node:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 9px 0 0 var(--outline);
+        }
+        .stall-node:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 0 var(--outline);
+        }
+        .stall-awning {
+            height: 12px;
+            border-bottom: 2.5px solid var(--outline);
+            border-radius: 10px 10px 0 0;
+            background: repeating-linear-gradient(
+                90deg,
+                #ef4444 0px, #ef4444 12px,
+                #fff7ed 12px, #fff7ed 24px
+            );
+        }
+        .stall-awning-blue {
+            background: repeating-linear-gradient(90deg, #3b82f6 0px, #3b82f6 12px, #fff7ed 12px, #fff7ed 24px);
+        }
+        .stall-awning-emerald {
+            background: repeating-linear-gradient(90deg, #10b981 0px, #10b981 12px, #fff7ed 12px, #fff7ed 24px);
+        }
+        .stall-awning-purple {
+            background: repeating-linear-gradient(90deg, #a855f7 0px, #a855f7 12px, #fff7ed 12px, #fff7ed 24px);
+        }
+        .stall-awning-amber {
+            background: repeating-linear-gradient(90deg, #f59e0b 0px, #f59e0b 12px, #fff7ed 12px, #fff7ed 24px);
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float { animation: floatBounce 2.6s ease-in-out infinite; }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake { animation: shakeX 0.38s ease-in-out; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 6px 0 0 var(--outline), 0 0 0 0 rgba(250, 204, 21, 0.75); }
+            50% { box-shadow: 0 6px 0 0 var(--outline), 0 0 0 10px rgba(250, 204, 21, 0); }
+        }
+        .stall-active-pulse {
+            animation: pulseGlow 1.9s ease-in-out infinite;
+            border-color: #b45309 !important;
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -16px;
+            width: 11px;
+            height: 15px;
+            z-index: 9999;
+            pointer-events: none;
+            border: 1.5px solid #3f2b1d;
+            animation: confettiFall 2.6s linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-10">
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer"></div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden no-print">
+        <div id="toastText" class="cartoon-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold"></div>
+    </div>
+
+    <!-- ==================== TOP CARTOON HUD BAR ==================== -->
+    <header class="sticky top-0 z-40 px-2 sm:px-4 py-2.5 bg-gradient-to-b from-lime-400/90 to-lime-500/80 backdrop-blur border-b-[3px] border-[#3f2b1d] no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+
+            <!-- Left: Avatar Profile Card -->
+            <button type="button" onclick="openProfileModal()" class="cartoon-btn bg-[#fff8e7] rounded-2xl px-2.5 py-1.5 flex items-center gap-2 text-left">
+                <div id="hudAvatarIcon" class="w-10 h-10 rounded-xl bg-amber-200 border-2 border-[#3f2b1d] flex items-center justify-center text-2xl shrink-0">
+                    👩‍🍳
+                </div>
+                <div class="leading-tight pr-1">
+                    <div id="hudPlayerName" class="font-title text-sm sm:text-base font-bold text-[#3f2b1d] truncate max-w-[120px] sm:max-w-[150px]">
+                        Koki Nahwu
+                    </div>
+                    <div class="flex items-center gap-1 mt-0.5">
+                        <span class="text-[11px] font-black text-amber-800">Lv.</span>
+                        <span class="inline-flex items-center gap-0.5 bg-amber-300 border-2 border-[#3f2b1d] rounded-full px-1.5 text-[11px] font-black text-[#3f2b1d]">
+                            ⭐ <span id="hudPlayerLv">1</span>
+                        </span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Center/Right: Resource Pills -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Gold Coins -->
+                <div class="cartoon-pill rounded-full pl-1 pr-3 py-1 flex items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-amber-400 border-2 border-[#3f2b1d] flex items-center justify-center text-xs">🪙</span>
+                    <span id="hudCoins" class="font-title text-xs sm:text-sm font-bold text-amber-200">150</span>
+                </div>
+                <!-- Gems / Diamonds -->
+                <div class="cartoon-pill rounded-full pl-1 pr-3 py-1 flex items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-sky-400 border-2 border-[#3f2b1d] flex items-center justify-center text-xs">💎</span>
+                    <span id="hudGems" class="font-title text-xs sm:text-sm font-bold text-sky-200">5</span>
+                </div>
+                <!-- Chef Slots (Dynamic) -->
+                <div class="cartoon-pill rounded-full pl-1 pr-3 py-1 flex items-center gap-1.5" title="Slot Koki Aktif">
+                    <span class="w-6 h-6 rounded-full bg-orange-400 border-2 border-[#3f2b1d] flex items-center justify-center text-xs">👨‍🍳</span>
+                    <span id="hudChefSlots" class="font-title text-xs sm:text-sm font-bold text-orange-100">1/6</span>
+                </div>
+                <!-- Progress Star Pill 0/30 -->
+                <div class="cartoon-pill rounded-full pl-1 pr-2 py-1 flex items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-400 via-yellow-300 to-cyan-300 border-2 border-[#3f2b1d] flex items-center justify-center text-xs">🌟</span>
+                    <div class="w-16 sm:w-24 h-4 bg-slate-900/70 rounded-full border-2 border-[#3f2b1d] overflow-hidden relative">
+                        <div id="hudStarBar" class="h-full bg-gradient-to-r from-pink-400 to-fuchsia-500 transition-all duration-300" style="width: 0%"></div>
+                        <span id="hudStarCount" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">0/30</span>
+                    </div>
+                </div>
+                <!-- Buku Resep Nahwu -->
+                <button type="button" onclick="openRecipeBook()"
+                    class="cartoon-btn bg-amber-300 rounded-full px-3 py-1.5 text-xs font-black text-[#3f2b1d]">
+                    📖 Buku Resep
+                </button>
+                <!-- Toko & Power-Up -->
+                <button type="button" onclick="openShopModal()"
+                    class="cartoon-btn bg-pink-300 rounded-full px-3 py-1.5 text-xs font-black text-[#3f2b1d]">
+                    🛒 Toko
+                </button>
+                <!-- SFX Toggle -->
+                <button type="button" id="btnMute" onclick="toggleMute()"
+                    class="cartoon-btn bg-[#fff8e7] rounded-full px-3 py-1.5 text-xs font-black text-[#3f2b1d]">
+                    🔊 SFX
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN HUB: JALAN KULINER NAHWU ==================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-5 pt-5 space-y-5">
+
+        <!-- Welcome Action Bar -->
+        <section class="cartoon-box bg-[#fff8e7] rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 bg-amber-200 border-2 border-[#3f2b1d] rounded-full px-3 py-0.5 text-[11px] font-black uppercase">
+                    <span>🍲 Jalan Kuliner Nahwu</span> • <span>6 Distrik</span> • <span>30 Kedai</span>
+                </div>
+                <h1 class="font-title text-2xl sm:text-3xl font-bold text-[#3f2b1d]">
+                    Bangun &amp; Layani 30 Kedai Mubtada–Khabar!
+                </h1>
+                <p class="text-xs sm:text-sm font-bold text-amber-900/80">
+                    Klik kedai yang terbuka di sepanjang jalan krim untuk memasak kalimat Arab, raih <strong>Koin 🪙</strong>, <strong>Permata 💎</strong>, dan hingga <strong>90 Bintang ⭐</strong>!
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnModeToggle" onclick="toggleGameMode()"
+                    class="cartoon-btn bg-emerald-400 text-[#3f2b1d] rounded-2xl px-3.5 py-2 text-xs font-black">
+                    📚 Mode: Belajar
+                </button>
+                <button type="button" onclick="openSandboxModal()"
+                    class="cartoon-btn bg-sky-400 text-white rounded-2xl px-3.5 py-2 text-xs font-black">
+                    🧪 Rakit Bebas
+                </button>
+                <button type="button" onclick="unlockAllLevels()"
+                    class="cartoon-btn bg-purple-400 text-white rounded-2xl px-3.5 py-2 text-xs font-black">
+                    🔓 Mode Guru
+                </button>
+                <button type="button" onclick="openSummaryModal()"
+                    class="cartoon-btn bg-amber-400 text-[#3f2b1d] rounded-2xl px-3.5 py-2 text-xs font-black">
+                    🏆 Sertifikat
+                </button>
+                <button type="button" onclick="resetProgress()"
+                    class="cartoon-btn bg-rose-400 text-white rounded-2xl px-3 py-2 text-xs font-black" title="Reset Progres">
+                    🗑️
+                </button>
+            </div>
+        </section>
+
+        <!-- Legend Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-black">
+            <span class="bg-blue-100 text-blue-900 border-2 border-[#3f2b1d] rounded-full px-3 py-1">🔵 Biru: Mubtada</span>
+            <span class="bg-amber-100 text-amber-900 border-2 border-[#3f2b1d] rounded-full px-3 py-1">🟡 Kuning: Khabar Mufrad</span>
+            <span class="bg-emerald-100 text-emerald-900 border-2 border-[#3f2b1d] rounded-full px-3 py-1">🟢 Hijau: Jar-Majrur / Zharaf</span>
+            <span class="bg-rose-100 text-rose-900 border-2 border-[#3f2b1d] rounded-full px-3 py-1">🔴 Merah: Nawasikh (إِنَّ / كَانَ)</span>
+        </div>
+
+        <!-- Quick Jump District Bar (D1–D6) -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 no-print">
+            <span class="text-[11px] font-black text-[#3f2b1d] mr-1">📍 Lompat:</span>
+            <button type="button" onclick="scrollToDistrict(1)" class="cartoon-btn bg-amber-300 px-3 py-1 rounded-full text-xs font-black">D1</button>
+            <button type="button" onclick="scrollToDistrict(2)" class="cartoon-btn bg-emerald-300 px-3 py-1 rounded-full text-xs font-black">D2</button>
+            <button type="button" onclick="scrollToDistrict(3)" class="cartoon-btn bg-sky-300 px-3 py-1 rounded-full text-xs font-black">D3</button>
+            <button type="button" onclick="scrollToDistrict(4)" class="cartoon-btn bg-purple-300 px-3 py-1 rounded-full text-xs font-black">D4</button>
+            <button type="button" onclick="scrollToDistrict(5)" class="cartoon-btn bg-rose-300 px-3 py-1 rounded-full text-xs font-black">D5</button>
+            <button type="button" onclick="scrollToDistrict(6)" class="cartoon-btn bg-yellow-300 px-3 py-1 rounded-full text-xs font-black">D6 👑</button>
+        </div>
+
+        <!-- Isometric Town Map: 6 Themed Districts -->
+        <section id="townMapContainer" class="space-y-6"></section>
+
+    </main>
+
+    <!-- ==================== MODAL: PROFIL PEMAIN ==================== -->
+    <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+        <div class="cartoon-box bg-[#fff8e7] rounded-3xl w-full max-w-md p-6 animate-pop space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-title text-2xl font-bold text-[#3f2b1d]">👩‍🍳 Profil Koki Nahwu</h2>
+                <button type="button" onclick="closeModal('profileModal')" class="cartoon-btn bg-rose-400 text-white w-9 h-9 rounded-xl font-black">✕</button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-black uppercase text-amber-900 mb-1">Nama Lengkap</label>
+                    <input id="inputName" type="text" placeholder="Contoh: Aisyah Putri"
+                        class="w-full px-4 py-2.5 rounded-2xl border-[3px] border-[#3f2b1d] bg-white font-bold text-[#3f2b1d] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase text-amber-900 mb-1">Kelas</label>
+                    <input id="inputClass" type="text" placeholder="Contoh: VIII-B"
+                        class="w-full px-4 py-2.5 rounded-2xl border-[3px] border-[#3f2b1d] bg-white font-bold text-[#3f2b1d] focus:outline-none">
+                </div>
+            </div>
+            <button type="button" onclick="saveProfile()" class="cartoon-btn w-full py-3 rounded-2xl bg-emerald-400 text-[#3f2b1d] font-black text-sm">
+                💾 Simpan Profil
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: GAMEPLAY / COOKING MODAL ==================== -->
+    <div id="gameModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto no-print">
+        <div class="cartoon-box bg-[#fff8e7] rounded-3xl w-full max-w-3xl my-auto overflow-hidden animate-pop">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 px-4 sm:px-6 py-3.5 border-b-[3px] border-[#3f2b1d] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span id="gmStallIcon" class="w-10 h-10 rounded-xl bg-white border-[2.5px] border-[#3f2b1d] flex items-center justify-center text-2xl">🍜</span>
+                    <div class="leading-tight">
+                        <div class="text-[11px] font-black uppercase text-[#3f2b1d]/80" id="gmZoneName">Distrik 1</div>
+                        <h2 class="font-title text-lg sm:text-xl font-bold text-[#3f2b1d]">
+                            Kedai Level <span id="gmLevelNum">1</span>
+                        </h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="gmTimerPill" class="hidden bg-white border-2 border-[#3f2b1d] rounded-full px-3 py-1 text-xs font-black text-orange-700">
+                        ⏱️ <span id="gmTimerVal">35s</span>
+                    </span>
+                    <span id="gmHeartsPill" class="hidden bg-white border-2 border-[#3f2b1d] rounded-full px-2.5 py-1 text-xs">❤️❤️❤️</span>
+                    <button type="button" onclick="closeGameModal()" class="cartoon-btn bg-rose-500 text-white w-9 h-9 rounded-xl font-black">✕</button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <!-- Ticket Order -->
+                <div class="bg-amber-100 border-[3px] border-[#3f2b1d] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div id="gmCustomerEmoji" class="w-12 h-12 rounded-2xl bg-white border-[2.5px] border-[#3f2b1d] flex items-center justify-center text-3xl shrink-0 animate-float">🤔</div>
+                        <div>
+                            <div class="text-[11px] font-black uppercase text-orange-800">📋 Pesanan Pelanggan:</div>
+                            <div id="gmPrompt" class="font-title text-xl sm:text-2xl font-bold text-[#3f2b1d]">Siswa laki-laki itu rajin</div>
+                            <div id="gmRecipe" class="text-xs font-extrabold text-amber-900/80 mt-0.5">Resep: Mubtada + Khabar</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" id="btnGundul" onclick="toggleGundulMode()" class="cartoon-btn bg-purple-100 text-purple-900 rounded-xl px-3 py-2 text-xs font-black">
+                            👁️ Mode Gundul: OFF
+                        </button>
+                        <button type="button" onclick="toggleHint()" class="cartoon-btn bg-white text-amber-900 rounded-xl px-3 py-2 text-xs font-black">
+                            💡 Hint
+                        </button>
+                        <button type="button" onclick="useAutoHint()" class="cartoon-btn bg-amber-300 text-[#3f2b1d] rounded-xl px-3 py-2 text-xs font-black">
+                            ⚡ Auto (<span id="gmHintTokens">0</span>)
+                        </button>
+                        <button type="button" onclick="speakTargetSentence()" class="cartoon-btn bg-sky-400 text-white rounded-xl px-3 py-2 text-xs font-black">
+                            🔊 Dengar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hint Box -->
+                <div id="gmHintBox" class="hidden p-3 rounded-2xl bg-yellow-100 border-2 border-[#3f2b1d] text-xs sm:text-sm font-extrabold text-[#3f2b1d]"></div>
+
+                <!-- Assembly Board (RTL) -->
+                <div>
+                    <div class="text-[11px] font-black uppercase text-amber-900 mb-1.5 flex justify-between">
+                        <span>Papan Perakitan (Kanan ➡️ Kiri)</span>
+                        <span>Klik slot untuk melepas</span>
+                    </div>
+                    <div id="gmBoard" dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 gap-3 cream-path rounded-2xl p-3.5">
+                        <button type="button" id="gmSlot1" onclick="clearSlot(1)"
+                            class="min-h-[90px] rounded-2xl border-[3px] border-dashed border-blue-500 bg-white/95 hover:bg-blue-50 flex flex-col items-center justify-center p-2.5 transition">
+                            <span id="gmSlot1Label" class="text-[11px] font-black text-blue-700 uppercase">Slot 1 (Kanan)</span>
+                            <span id="gmSlot1Text" class="arabic-text text-2xl sm:text-3xl font-bold text-slate-300 mt-0.5">—</span>
+                        </button>
+                        <button type="button" id="gmSlot2" onclick="clearSlot(2)"
+                            class="min-h-[90px] rounded-2xl border-[3px] border-dashed border-amber-500 bg-white/95 hover:bg-amber-50 flex flex-col items-center justify-center p-2.5 transition">
+                            <span id="gmSlot2Label" class="text-[11px] font-black text-amber-700 uppercase">Slot 2 (Kiri)</span>
+                            <span id="gmSlot2Text" class="arabic-text text-2xl sm:text-3xl font-bold text-slate-300 mt-0.5">—</span>
+                        </button>
+                    </div>
+
+                    <!-- Preview Assembled Sentence -->
+                    <div id="gmPreviewWrap" class="hidden mt-2.5 text-center bg-emerald-100 border-2 border-[#3f2b1d] rounded-2xl py-2 px-4 flex flex-wrap items-center justify-center gap-3">
+                        <span id="gmPreviewText" class="arabic-text text-2xl sm:text-3xl font-bold text-emerald-950"></span>
+                        <button type="button" onclick="speakAssembled()" class="cartoon-btn bg-emerald-500 text-white text-xs font-black px-2.5 py-1 rounded-xl">🔊 Lafalkan</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button type="button" id="btnCheck" onclick="checkAnswer()"
+                        class="cartoon-btn bg-emerald-400 text-[#3f2b1d] px-7 py-2.5 rounded-2xl font-black text-sm sm:text-base">
+                        ✅ Hidangkan Pesanan!
+                    </button>
+                    <button type="button" onclick="clearAllSlots()"
+                        class="cartoon-btn bg-amber-200 text-[#3f2b1d] px-5 py-2.5 rounded-2xl font-black text-sm">
+                        ♻️ Ulangi
+                    </button>
+                </div>
+
+                <!-- Wrong Feedback -->
+                <div id="gmFeedback" class="hidden p-3.5 rounded-2xl border-[3px] border-[#3f2b1d] bg-rose-100 text-rose-900 text-xs sm:text-sm font-extrabold"></div>
+
+                <!-- Struk I'rab Singkat (Win Card) -->
+                <div id="gmReceipt" class="hidden bg-emerald-50 border-[3px] border-[#3f2b1d] rounded-3xl p-4 space-y-3 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-emerald-400 pb-2">
+                        <div>
+                            <div class="text-xs font-black uppercase text-emerald-800">🧾 Struk I'rab Pesanan Berhasil!</div>
+                            <div id="gmReceiptStars" class="text-xl">⭐⭐⭐</div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-black">
+                            <span class="bg-amber-200 border-2 border-[#3f2b1d] rounded-full px-2.5 py-1">+<span id="gmGainCoins">50</span> 🪙</span>
+                            <span id="gmGainGemsWrap" class="hidden bg-sky-200 border-2 border-[#3f2b1d] rounded-full px-2.5 py-1">+<span id="gmGainGems">1</span> 💎</span>
+                        </div>
+                    </div>
+                    <div id="gmReceiptArabic" class="arabic-text text-3xl sm:text-4xl font-bold text-center text-[#3f2b1d]"></div>
+                    <div id="gmReceiptIrab" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                    <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                        <button type="button" onclick="speakTargetSentence()" class="cartoon-btn bg-sky-200 text-[#3f2b1d] px-4 py-2 rounded-xl text-xs font-black">
+                            🔊 Ulang Audio
+                        </button>
+                        <button type="button" id="btnNextLevel" onclick="nextLevel()" class="cartoon-btn bg-amber-400 text-[#3f2b1d] px-6 py-2 rounded-xl text-xs sm:text-sm font-black">
+                            Kedai Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ingredient Cards Pool -->
+                <div>
+                    <div class="text-xs font-black uppercase text-amber-900 mb-2">🧺 Pilih Kartu Bahan (klik 🔊 untuk pelafalan):</div>
+                    <div id="gmCardsPool" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: SANDBOX (RAKIT BEBAS) ==================== -->
+    <div id="sandboxModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+        <div class="cartoon-box bg-[#fff8e7] rounded-3xl w-full max-w-2xl p-5 sm:p-6 animate-pop space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-amber-300 pb-3">
+                <div>
+                    <h2 class="font-title text-2xl font-bold text-[#3f2b1d]">🧪 Dapur Rakit Bebas (Sandbox)</h2>
+                    <p class="text-xs font-bold text-amber-900/80">Uji keselarasan (<em>tathabuq</em>) Mubtada &amp; Khabar secara bebas.</p>
+                </div>
+                <button type="button" onclick="closeModal('sandboxModal')" class="cartoon-btn bg-rose-400 text-white w-9 h-9 rounded-xl font-black">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-black uppercase text-blue-800 mb-1">1. Mubtada (Kanan)</label>
+                    <select id="sbMubtada" onchange="evaluateSandbox()" class="w-full p-2.5 rounded-2xl border-[3px] border-[#3f2b1d] bg-blue-50 arabic-text text-xl font-bold">
+                        <option value="الطَّالِبُ|m|sg">الطَّالِبُ (Siswa lk)</option>
+                        <option value="الطَّالِبَةُ|f|sg">الطَّالِبَةُ (Siswi pr)</option>
+                        <option value="الطَّالِبَانِ|m|du">الطَّالِبَانِ (2 Siswa lk)</option>
+                        <option value="الطَّالِبَتَانِ|f|du">الطَّالِبَتَانِ (2 Siswi pr)</option>
+                        <option value="الطُّلَّابُ|m|pl">الطُّلَّابُ (Para siswa)</option>
+                        <option value="الطَّالِبَاتُ|f|pl">الطَّالِبَاتُ (Para siswi)</option>
+                        <option value="الْكِتَابُ|m|sg">الْكِتَابُ (Buku)</option>
+                        <option value="الْمَدْرَسَةُ|f|sg">الْمَدْرَسَةُ (Sekolah)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase text-amber-800 mb-1">2. Khabar (Kiri)</label>
+                    <select id="sbKhabar" onchange="evaluateSandbox()" class="w-full p-2.5 rounded-2xl border-[3px] border-[#3f2b1d] bg-amber-50 arabic-text text-xl font-bold">
+                        <option value="مُجْتَهِدٌ|m|sg|k">مُجْتَهِدٌ (Rajin - lk sg)</option>
+                        <option value="مُجْتَهِدَةٌ|f|sg|k">مُجْتَهِدَةٌ (Rajin - pr sg)</option>
+                        <option value="مُجْتَهِدَانِ|m|du|k">مُجْتَهِدَانِ (Rajin - lk du)</option>
+                        <option value="مُجْتَهِدَتَانِ|f|du|k">مُجْتَهِدَتَانِ (Rajin - pr du)</option>
+                        <option value="مُجْتَهِدُونَ|m|pl|k">مُجْتَهِدُونَ (Rajin - lk pl)</option>
+                        <option value="مُجْتَهِدَاتٌ|f|pl|k">مُجْتَهِدَاتٌ (Rajin - pr pl)</option>
+                        <option value="فِي الْفَصْلِ|n|n|j">فِي الْفَصْلِ (Di kelas - Jar Majrur)</option>
+                        <option value="عَلَى الْمَكْتَبِ|n|n|j">عَلَى الْمَكْتَبِ (Di atas meja - Jar Majrur)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="sbResult" class="p-4 rounded-2xl border-[3px] border-[#3f2b1d] text-center space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: SERTIFIKAT & REKAP ==================== -->
+    <div id="summaryModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="cartoon-box bg-[#fff8e7] rounded-3xl w-full max-w-lg p-6 text-center animate-pop space-y-4">
+            <div class="text-5xl">🏆</div>
+            <div class="text-xs font-black uppercase tracking-widest text-amber-700">Sertifikat &amp; Struk Hasil Belajar</div>
+            <h2 class="font-title text-2xl font-bold text-[#3f2b1d]">Jalan Kuliner Nahwu — 30 Level</h2>
+
+            <div class="bg-white border-[3px] border-[#3f2b1d] rounded-2xl p-4 text-left space-y-2 text-sm font-bold">
+                <div class="flex justify-between border-b border-dashed border-amber-300 pb-1.5">
+                    <span>Nama Koki</span><span id="sumName" class="font-black">-</span>
+                </div>
+                <div class="flex justify-between border-b border-dashed border-amber-300 pb-1.5">
+                    <span>Kelas</span><span id="sumClass" class="font-black">-</span>
+                </div>
+                <div class="flex justify-between border-b border-dashed border-amber-300 pb-1.5">
+                    <span>Kedai Selesai</span><span id="sumLevels" class="font-black text-emerald-700">0 / 30</span>
+                </div>
+                <div class="flex justify-between border-b border-dashed border-amber-300 pb-1.5">
+                    <span>Total Bintang</span><span id="sumStars" class="font-black text-amber-600">⭐ 0 / 90</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Koin &amp; Permata</span><span class="font-black text-orange-600"><span id="sumCoins">0</span> 🪙 • <span id="sumGems">0</span> 💎</span>
+                </div>
+            </div>
+
+            <div id="sumPredikat" class="inline-block px-4 py-1.5 rounded-full bg-emerald-200 border-2 border-[#3f2b1d] text-xs font-black text-[#3f2b1d]">
+                Predikat: Koki Nahwu
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 no-print">
+                <button type="button" onclick="copyRecap()" class="cartoon-btn bg-sky-400 text-white px-4 py-2 rounded-xl text-xs font-black">📋 Salin Rekap</button>
+                <button type="button" onclick="window.print()" class="cartoon-btn bg-slate-700 text-white px-4 py-2 rounded-xl text-xs font-black">🖨️ Cetak / Simpan</button>
+                <button type="button" onclick="closeModal('summaryModal')" class="cartoon-btn bg-amber-400 text-[#3f2b1d] px-4 py-2 rounded-xl text-xs font-black">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: BUKU RESEP NAHWU (KAIDAH SINGKAT) ==================== -->
+    <div id="recipeBookModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+        <div class="cartoon-box bg-[#fff8e7] rounded-3xl w-full max-w-2xl p-5 sm:p-6 animate-pop space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-amber-300 pb-3">
+                <div>
+                    <h2 class="font-title text-2xl font-bold text-[#3f2b1d]">📖 Buku Resep Nahwu</h2>
+                    <p class="text-xs font-bold text-amber-900/80">Contekan kaidah singkat supaya masakan kalimatmu makin tepat!</p>
+                </div>
+                <button type="button" onclick="closeModal('recipeBookModal')" class="cartoon-btn bg-rose-400 text-white w-9 h-9 rounded-xl font-black">✕</button>
+            </div>
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="tabBtn_rumus" onclick="switchRecipeTab('rumus')" class="cartoon-btn bg-amber-400 text-[#3f2b1d] px-3 py-1.5 rounded-xl text-xs font-black">🍲 Mubtada-Khabar</button>
+                <button type="button" id="tabBtn_tathabuq" onclick="switchRecipeTab('tathabuq')" class="cartoon-btn bg-white text-[#3f2b1d] px-3 py-1.5 rounded-xl text-xs font-black">⚖️ Tabel Tathabuq</button>
+                <button type="button" id="tabBtn_jar" onclick="switchRecipeTab('jar')" class="cartoon-btn bg-white text-[#3f2b1d] px-3 py-1.5 rounded-xl text-xs font-black">🟢 Huruf Jar &amp; Zharaf</button>
+                <button type="button" id="tabBtn_nawasikh" onclick="switchRecipeTab('nawasikh')" class="cartoon-btn bg-white text-[#3f2b1d] px-3 py-1.5 rounded-xl text-xs font-black">🔴 Kana &amp; Inna</button>
+            </div>
+            <div id="recipeTabContent" class="bg-white border-[3px] border-[#3f2b1d] rounded-2xl p-4 text-xs sm:text-sm font-bold text-[#3f2b1d] space-y-2.5 max-h-[55vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TOKO & POWER-UP KOIN ==================== -->
+    <div id="shopModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 no-print">
+        <div class="cartoon-box bg-[#fff8e7] rounded-3xl w-full max-w-2xl p-5 sm:p-6 animate-pop space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-pink-300 pb-3">
+                <div>
+                    <h2 class="font-title text-2xl font-bold text-[#3f2b1d]">🛒 Toko &amp; Power-Up Koin</h2>
+                    <p class="text-xs font-bold text-amber-900/80">Belanjakan Koin 🪙 &amp; Permata 💎 untuk Hint dan Avatar Koki lucu!</p>
+                </div>
+                <button type="button" onclick="closeModal('shopModal')" class="cartoon-btn bg-rose-400 text-white w-9 h-9 rounded-xl font-black">✕</button>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-black">
+                <span class="bg-amber-200 border-2 border-[#3f2b1d] rounded-full px-3 py-1">🪙 Koin: <span id="shopCoins">0</span></span>
+                <span class="bg-sky-200 border-2 border-[#3f2b1d] rounded-full px-3 py-1">💎 Permata: <span id="shopGems">0</span></span>
+            </div>
+            <div class="space-y-3 max-h-[60vh] overflow-y-auto">
+                <div>
+                    <h3 class="text-xs font-black uppercase text-amber-900 mb-2">⚡ Power-Up Bantuan</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="bg-white border-[3px] border-[#3f2b1d] rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-title text-sm font-bold">💡 Hint Otomatis</div>
+                                <div class="text-[11px] font-bold text-slate-600">Stok: <span id="shopHintStock">0</span> hint</div>
+                            </div>
+                            <button type="button" onclick="buyHintPack()" class="cartoon-btn bg-amber-300 px-3 py-1.5 rounded-xl text-xs font-black">50 🪙</button>
+                        </div>
+                        <div class="bg-white border-[3px] border-[#3f2b1d] rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-title text-sm font-bold">🔓 Buka 1 Kedai</div>
+                                <div class="text-[11px] font-bold text-slate-600">Loncat level berikut</div>
+                            </div>
+                            <button type="button" onclick="buyUnlockNext()" class="cartoon-btn bg-sky-300 px-3 py-1.5 rounded-xl text-xs font-black">3 💎</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-black uppercase text-amber-900 mb-2">👩‍🍳 Avatar Koki Lucu</h3>
+                    <div id="shopAvatarsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ===================== 6 THEMED DISTRICTS ===================== */
+        const ZONES = [
+            { id: 1, name: "Distrik 1: Pasar Mufrad", range: [1, 5], desc: "Mubtada & Khabar Mufrad (Mudzakkar & Muannats)", awning: "stall-awning-amber", deco: "🌻", icons: ["🍜", "🍙", "🍞", "🥐", "🍰"] },
+            { id: 2, name: "Distrik 2: Taman Tathabuq", range: [6, 10], desc: "Mutsanna & Jamak Salim", awning: "stall-awning-emerald", deco: "🌷", icons: ["🍦", "🧁", "🍩", "🍡", "🥤"] },
+            { id: 3, name: "Distrik 3: Gang Syibhul Jumlah", range: [11, 15], desc: "Jar–Majrur & Zharaf Makan", awning: "stall-awning-blue", deco: "🌼", icons: ["☕", "🧋", "🍵", "🥛", "🧃"] },
+            { id: 4, name: "Distrik 4: Alun-Alun Muqaddam", range: [16, 20], desc: "Khabar Muqaddam & Mubtada Muakhkhar", awning: "stall-awning-purple", deco: "🌺", icons: ["🍕", "🍔", "🌮", "🥪", "🍟"] },
+            { id: 5, name: "Distrik 5: Kafe Nawasikh", range: [21, 25], desc: "Kana wa Akhwatuha & Inna wa Akhwatuha", awning: "stall-awning", deco: "🌹", icons: ["🍣", "🍱", "🍛", "🍲", "🥘"] },
+            { id: 6, name: "Distrik 6: Istana Bos Akhir", range: [26, 30], desc: "Campuran Kaidah Nahwu MTs & Final Boss", awning: "stall-awning-amber", deco: "✨", icons: ["👑", "🏰", "🍽️", "🎉", "🏆"] }
+        ];
+
+        /* ===================== ALL 30 UNIQUE FULL-HARAKAT NAHWU LEVELS ===================== */
+        const LEVELS = [
+            // Zona 1 (1–5)
+            { level: 1, zone: 1, prompt: "Siswa (laki-laki) itu rajin", recipe: "Mubtada Mudzakkar (Biru) + Khabar Mufrad (Kuning)", hint: "Keduanya wajib berharakat akhir Dhammah (-u / -un) dan sama-sama mudzakkar.", s1: "l1_1", s2: "l1_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الطَّالِبُ", role: "Mubtada", desc: "Isim ma'rifah marfu' dengan Dhammah." }, { word: "مُجْتَهِدٌ", role: "Khabar Mufrad", desc: "Marfu' dengan Dhammah, selaras mudzakkar." }],
+              cards: [{ id: "l1_1", text: "الطَّالِبُ", cat: "mubtada", tag: "Rafa' • lk sg" }, { id: "l1_x1", text: "الطَّالِبَ", cat: "mubtada", tag: "Nashb" }, { id: "l1_2", text: "مُجْتَهِدٌ", cat: "khabar", tag: "Rafa' • lk sg" }, { id: "l1_x2", text: "مُجْتَهِدَةٌ", cat: "khabar", tag: "Muannats" }, { id: "l1_x3", text: "مُجْتَهِدًا", cat: "khabar", tag: "Nashb" }, { id: "l1_x4", text: "فِي الْفَصْلِ", cat: "jar", tag: "Jar-Majrur" }] },
+            { level: 2, zone: 1, prompt: "Buku itu baru", recipe: "Mubtada Mudzakkar (Biru) + Khabar Mufrad (Kuning)", hint: "الْكِتَابُ mudzakkar, maka khabarnya tidak memakai ta' marbuthah (ة).", s1: "l2_1", s2: "l2_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الْكِتَابُ", role: "Mubtada", desc: "Marfu' dengan Dhammah." }, { word: "جَدِيدٌ", role: "Khabar Mufrad", desc: "Marfu' dengan Dhammah (baru)." }],
+              cards: [{ id: "l2_1", text: "الْكِتَابُ", cat: "mubtada", tag: "Isim" }, { id: "l2_x1", text: "الْكِتَابِ", cat: "mubtada", tag: "Isim" }, { id: "l2_2", text: "جَدِيدٌ", cat: "khabar", tag: "Khabar" }, { id: "l2_x2", text: "جَدِيدَةٌ", cat: "khabar", tag: "Khabar" }, { id: "l2_x3", text: "قَدِيمٌ", cat: "khabar", tag: "Khabar (Lama)" }, { id: "l2_x4", text: "جَدِيدًا", cat: "khabar", tag: "Khabar" }] },
+            { level: 3, zone: 1, prompt: "Siswi (perempuan) itu rajin", recipe: "Mubtada Muannats (Biru) + Khabar Muannats (Kuning)", hint: "Mubtada memiliki ta' marbuthah (ة), khabar wajib ikut muannats (مُجْتَهِدَةٌ).", s1: "l3_1", s2: "l3_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الطَّالِبَةُ", role: "Mubtada", desc: "Marfu' dengan Dhammah (muannats)." }, { word: "مُجْتَهِدَةٌ", role: "Khabar Mufrad", desc: "Marfu' dengan Dhammah, selaras muannats." }],
+              cards: [{ id: "l3_1", text: "الطَّالِبَةُ", cat: "mubtada", tag: "Rafa' • pr sg" }, { id: "l3_x1", text: "الطَّالِبُ", cat: "mubtada", tag: "Mudzakkar" }, { id: "l3_2", text: "مُجْتَهِدَةٌ", cat: "khabar", tag: "Rafa' • pr sg" }, { id: "l3_x2", text: "مُجْتَهِدٌ", cat: "khabar", tag: "Mudzakkar" }, { id: "l3_x3", text: "الطَّالِبَةِ", cat: "mubtada", tag: "Jar" }, { id: "l3_x4", text: "مُجْتَهِدَةً", cat: "khabar", tag: "Nashb" }] },
+            { level: 4, zone: 1, prompt: "Sekolah itu bersih", recipe: "Mubtada Muannats (Biru) + Khabar Muannats (Kuning)", hint: "الْمَدْرَسَةُ muannats, pilih kata 'bersih' berakhiran ta' marbuthah dhammatain.", s1: "l4_1", s2: "l4_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الْمَدْرَسَةُ", role: "Mubtada", desc: "Marfu' dengan Dhammah (muannats)." }, { word: "نَظِيفَةٌ", role: "Khabar Mufrad", desc: "Marfu' dengan Dhammah (bersih)." }],
+              cards: [{ id: "l4_1", text: "الْمَدْرَسَةُ", cat: "mubtada", tag: "Rafa' • pr sg" }, { id: "l4_x1", text: "الْمَدْرَسَةَ", cat: "mubtada", tag: "Nashb" }, { id: "l4_2", text: "نَظِيفَةٌ", cat: "khabar", tag: "Rafa' • bersih" }, { id: "l4_x2", text: "نَظِيفٌ", cat: "khabar", tag: "Mudzakkar" }, { id: "l4_x3", text: "كَبِيرَةٌ", cat: "khabar", tag: "Besar" }, { id: "l4_x4", text: "نَظِيفَةٍ", cat: "khabar", tag: "Jar" }] },
+            { level: 5, zone: 1, prompt: "Masjid itu luas", recipe: "Mubtada Mudzakkar (Biru) + Khabar Mufrad (Kuning)", hint: "الْمَسْجِدُ mudzakkar marfu', khabar 'luas' adalah وَاسِعٌ.", s1: "l5_1", s2: "l5_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الْمَسْجِدُ", role: "Mubtada", desc: "Marfu' dengan Dhammah." }, { word: "وَاسِعٌ", role: "Khabar Mufrad", desc: "Marfu' dengan Dhammah (luas)." }],
+              cards: [{ id: "l5_1", text: "الْمَسْجِدُ", cat: "mubtada", tag: "Rafa' • lk sg" }, { id: "l5_x1", text: "الْمَسْجِدِ", cat: "mubtada", tag: "Jar" }, { id: "l5_2", text: "وَاسِعٌ", cat: "khabar", tag: "Rafa' • luas" }, { id: "l5_x2", text: "وَاسِعَةٌ", cat: "khabar", tag: "Muannats" }, { id: "l5_x3", text: "ضَيِّقٌ", cat: "khabar", tag: "Sempit" }, { id: "l5_x4", text: "وَاسِعًا", cat: "khabar", tag: "Nashb" }] },
+
+            // Zona 2 (6–10)
+            { level: 6, zone: 2, prompt: "Dua siswa itu rajin", recipe: "Mubtada Mutsanna (انِ) + Khabar Mutsanna (انِ)", hint: "Tanda rafa' mutsanna adalah ALIF (ـانِ), bukan ya' (ـيْنِ).", s1: "l6_1", s2: "l6_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الطَّالِبَانِ", role: "Mubtada", desc: "Marfu' dengan Alif (Mutsanna lk)." }, { word: "مُجْتَهِدَانِ", role: "Khabar Mufrad", desc: "Marfu' dengan Alif (Mutsanna lk)." }],
+              cards: [{ id: "l6_1", text: "الطَّالِبَانِ", cat: "mubtada", tag: "Rafa' • 2 lk" }, { id: "l6_x1", text: "الطَّالِبَيْنِ", cat: "mubtada", tag: "Nashb/Jar" }, { id: "l6_2", text: "مُجْتَهِدَانِ", cat: "khabar", tag: "Rafa' • 2 lk" }, { id: "l6_x2", text: "مُجْتَهِدَيْنِ", cat: "khabar", tag: "Nashb/Jar" }, { id: "l6_x3", text: "مُجْتَهِدَتَانِ", cat: "khabar", tag: "2 pr" }, { id: "l6_x4", text: "مُجْتَهِدٌ", cat: "khabar", tag: "Mufrad" }] },
+            { level: 7, zone: 2, prompt: "Dua siswi itu sopan", recipe: "Mubtada Mutsanna Muannats (تَانِ) + Khabar (تَانِ)", hint: "Mutsanna muannats marfu' berakhiran ـتَانِ.", s1: "l7_1", s2: "l7_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الطَّالِبَتَانِ", role: "Mubtada", desc: "Marfu' dengan Alif (Mutsanna pr)." }, { word: "مُؤَدَّبَتَانِ", role: "Khabar Mufrad", desc: "Marfu' dengan Alif (Mutsanna pr)." }],
+              cards: [{ id: "l7_1", text: "الطَّالِبَتَانِ", cat: "mubtada", tag: "Rafa' • 2 pr" }, { id: "l7_x1", text: "الطَّالِبَتَيْنِ", cat: "mubtada", tag: "Nashb/Jar" }, { id: "l7_2", text: "مُؤَدَّبَتَانِ", cat: "khabar", tag: "Rafa' • 2 pr" }, { id: "l7_x2", text: "مُؤَدَّبَتَيْنِ", cat: "khabar", tag: "Nashb/Jar" }, { id: "l7_x3", text: "مُؤَدَّبَانِ", cat: "khabar", tag: "2 lk" }, { id: "l7_x4", text: "مُؤَدَّبَةٌ", cat: "khabar", tag: "Mufrad" }] },
+            { level: 8, zone: 2, prompt: "Para pengajar (laki-laki) itu mahir", recipe: "Jamak Mudzakkar Salim (وْنَ) + Khabar (وْنَ)", hint: "Tanda rafa' Jamak Mudzakkar Salim adalah WAWU (ـوْنَ).", s1: "l8_1", s2: "l8_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الْمُعَلِّمُونَ", role: "Mubtada", desc: "Marfu' dengan Wawu (Jamak Mudzakkar)." }, { word: "مَاهِرُونَ", role: "Khabar Mufrad", desc: "Marfu' dengan Wawu." }],
+              cards: [{ id: "l8_1", text: "الْمُعَلِّمُونَ", cat: "mubtada", tag: "Rafa' • pl lk" }, { id: "l8_x1", text: "الْمُعَلِّمِينَ", cat: "mubtada", tag: "Nashb/Jar" }, { id: "l8_2", text: "مَاهِرُونَ", cat: "khabar", tag: "Rafa' • pl lk" }, { id: "l8_x2", text: "مَاهِرِينَ", cat: "khabar", tag: "Nashb/Jar" }, { id: "l8_x3", text: "مَاهِرَاتٌ", cat: "khabar", tag: "pl pr" }, { id: "l8_x4", text: "مَاهِرٌ", cat: "khabar", tag: "Mufrad" }] },
+            { level: 9, zone: 2, prompt: "Para siswi itu rajin", recipe: "Jamak Muannats Salim (اتُ) + Khabar (اتٌ)", hint: "Jamak Muannats Salim saat rafa' ditandai Dhammah (ـاتُ / ـاتٌ).", s1: "l9_1", s2: "l9_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الطَّالِبَاتُ", role: "Mubtada", desc: "Marfu' dengan Dhammah (Jamak Muannats)." }, { word: "مُجْتَهِدَاتٌ", role: "Khabar Mufrad", desc: "Marfu' dengan Dhammah." }],
+              cards: [{ id: "l9_1", text: "الطَّالِبَاتُ", cat: "mubtada", tag: "Rafa' • pl pr" }, { id: "l9_x1", text: "الطَّالِبَاتِ", cat: "mubtada", tag: "Nashb/Jar" }, { id: "l9_2", text: "مُجْتَهِدَاتٌ", cat: "khabar", tag: "Rafa' • pl pr" }, { id: "l9_x2", text: "مُجْتَهِدَاتٍ", cat: "khabar", tag: "Nashb/Jar" }, { id: "l9_x3", text: "مُجْتَهِدُونَ", cat: "khabar", tag: "pl lk" }, { id: "l9_x4", text: "مُجْتَهِدَةٌ", cat: "khabar", tag: "Mufrad" }] },
+            { level: 10, zone: 2, prompt: "Para muslim itu jujur", recipe: "Jamak Mudzakkar Salim (وْنَ) + Khabar (وْنَ)", hint: "Pilih pasangan yang keduanya berakhiran ـوْنَ (marfu' wawu).", s1: "l10_1", s2: "l10_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الْمُسْلِمُونَ", role: "Mubtada", desc: "Marfu' dengan Wawu." }, { word: "صَادِقُونَ", role: "Khabar Mufrad", desc: "Marfu' dengan Wawu (jujur)." }],
+              cards: [{ id: "l10_1", text: "الْمُسْلِمُونَ", cat: "mubtada", tag: "Rafa' • pl lk" }, { id: "l10_x1", text: "الْمُسْلِمِينَ", cat: "mubtada", tag: "Nashb/Jar" }, { id: "l10_2", text: "صَادِقُونَ", cat: "khabar", tag: "Rafa' • jujur" }, { id: "l10_x2", text: "صَادِقِينَ", cat: "khabar", tag: "Nashb/Jar" }, { id: "l10_x3", text: "صَادِقَاتٌ", cat: "khabar", tag: "pl pr" }, { id: "l10_x4", text: "صَادِقٌ", cat: "khabar", tag: "Mufrad" }] },
+
+            // Zona 3 (11–15)
+            { level: 11, zone: 3, prompt: "Pulpen itu di dalam tas", recipe: "Mubtada (Biru) + Jar-Majrur (Hijau)", hint: "Setelah huruf jar (فِي), isim wajib berharakat Kasrah (majrur).", s1: "l11_1", s2: "l11_2", slot1Role: "Mubtada", slot2Role: "Khabar Jar-Majrur",
+              irab: [{ word: "الْقَلَمُ", role: "Mubtada", desc: "Marfu' dengan Dhammah." }, { word: "فِي الْحَقِيبَةِ", role: "Khabar Syibhul Jumlah", desc: "فِي huruf jar, الْحَقِيبَةِ majrur Kasrah." }],
+              cards: [{ id: "l11_1", text: "الْقَلَمُ", cat: "mubtada", tag: "Mubtada (Rafa')" }, { id: "l11_x1", text: "الْقَلَمِ", cat: "mubtada", tag: "Jar" }, { id: "l11_2", text: "فِي الْحَقِيبَةِ", cat: "jar", tag: "Majrur Kasrah" }, { id: "l11_x2", text: "فِي الْحَقِيبَةُ", cat: "jar", tag: "Salah Harakat" }, { id: "l11_x3", text: "عَلَى الْحَقِيبَةِ", cat: "jar", tag: "Di atas tas" }, { id: "l11_x4", text: "جَدِيدٌ", cat: "khabar", tag: "Baru" }] },
+            { level: 12, zone: 3, prompt: "Buku itu di atas meja", recipe: "Mubtada (Biru) + Jar-Majrur (عَلَى + Kasrah)", hint: "Huruf jar عَلَى artinya 'di atas'. Isim sesudahnya majrur (الْمَكْتَبِ).", s1: "l12_1", s2: "l12_2", slot1Role: "Mubtada", slot2Role: "Khabar Jar-Majrur",
+              irab: [{ word: "الْكِتَابُ", role: "Mubtada", desc: "Marfu' dengan Dhammah." }, { word: "عَلَى الْمَكْتَبِ", role: "Khabar Syibhul Jumlah", desc: "عَلَى huruf jar, الْمَكْتَبِ majrur Kasrah." }],
+              cards: [{ id: "l12_1", text: "الْكِتَابُ", cat: "mubtada", tag: "Mubtada (Rafa')" }, { id: "l12_x1", text: "الْكِتَابَ", cat: "mubtada", tag: "Nashb" }, { id: "l12_2", text: "عَلَى الْمَكْتَبِ", cat: "jar", tag: "Di atas meja" }, { id: "l12_x2", text: "عَلَى الْمَكْتَبُ", cat: "jar", tag: "Salah Harakat" }, { id: "l12_x3", text: "تَحْتَ الْمَكْتَبِ", cat: "jar", tag: "Di bawah meja" }, { id: "l12_x4", text: "مُفِيدٌ", cat: "khabar", tag: "Bermanfaat" }] },
+            { level: 13, zone: 3, prompt: "Guru itu di depan kelas", recipe: "Mubtada (Biru) + Zharaf Makan (أَمَامَ + Kasrah)", hint: "Zharaf makan أَمَامَ manshub fathah, mudhaf ilaih sesudahnya majrur kasrah.", s1: "l13_1", s2: "l13_2", slot1Role: "Mubtada", slot2Role: "Khabar Zharaf",
+              irab: [{ word: "الْمُدَرِّسُ", role: "Mubtada", desc: "Marfu' dengan Dhammah." }, { word: "أَمَامَ الْفَصْلِ", role: "Khabar Syibhul Jumlah", desc: "أَمَامَ zharf makan, الْفَصْلِ majrur." }],
+              cards: [{ id: "l13_1", text: "الْمُدَرِّسُ", cat: "mubtada", tag: "Mubtada (Rafa')" }, { id: "l13_x1", text: "الْمُدَرِّسَ", cat: "mubtada", tag: "Nashb" }, { id: "l13_2", text: "أَمَامَ الْفَصْلِ", cat: "jar", tag: "Di depan kelas" }, { id: "l13_x2", text: "أَمَامُ الْفَصْلُ", cat: "jar", tag: "Salah Harakat" }, { id: "l13_x3", text: "خَلْفَ الْفَصْلِ", cat: "jar", tag: "Di belakang" }, { id: "l13_x4", text: "نَشِيطٌ", cat: "khabar", tag: "Giat" }] },
+            { level: 14, zone: 3, prompt: "Kucing itu di bawah kursi", recipe: "Mubtada (Biru) + Zharaf Makan (تَحْتَ + Kasrah)", hint: "تَحْتَ artinya 'di bawah'. Pastikan الْكُرْسِيِّ berharakat kasrah.", s1: "l14_1", s2: "l14_2", slot1Role: "Mubtada", slot2Role: "Khabar Zharaf",
+              irab: [{ word: "الْقِطُّ", role: "Mubtada", desc: "Marfu' dengan Dhammah." }, { word: "تَحْتَ الْكُرْسِيِّ", role: "Khabar Syibhul Jumlah", desc: "تَحْتَ zharf makan, الْكُرْسِيِّ majrur." }],
+              cards: [{ id: "l14_1", text: "الْقِطُّ", cat: "mubtada", tag: "Mubtada (Rafa')" }, { id: "l14_x1", text: "الْقِطَّ", cat: "mubtada", tag: "Nashb" }, { id: "l14_2", text: "تَحْتَ الْكُرْسِيِّ", cat: "jar", tag: "Di bawah kursi" }, { id: "l14_x2", text: "تَحْتَ الْكُرْسِيُّ", cat: "jar", tag: "Salah Harakat" }, { id: "l14_x3", text: "فَوْقَ الْكُرْسِيِّ", cat: "jar", tag: "Di atas kursi" }, { id: "l14_x4", text: "صَغِيرٌ", cat: "khabar", tag: "Kecil" }] },
+            { level: 15, zone: 3, prompt: "Para siswa itu di perpustakaan", recipe: "Mubtada Jamak (Biru) + Jar-Majrur (فِي الْمَكْتَبَةِ)", hint: "Gunakan bentuk jamak الطُّلَّابُ dan الْمَكْتَبَةِ majrur kasrah.", s1: "l15_1", s2: "l15_2", slot1Role: "Mubtada", slot2Role: "Khabar Jar-Majrur",
+              irab: [{ word: "الطُّلَّابُ", role: "Mubtada", desc: "Marfu' dengan Dhammah (Jamak Taksir)." }, { word: "فِي الْمَكْتَبَةِ", role: "Khabar Syibhul Jumlah", desc: "فِي huruf jar, الْمَكْتَبَةِ majrur." }],
+              cards: [{ id: "l15_1", text: "الطُّلَّابُ", cat: "mubtada", tag: "Jamak Taksir" }, { id: "l15_x1", text: "الطَّالِبُ", cat: "mubtada", tag: "Mufrad (1)" }, { id: "l15_2", text: "فِي الْمَكْتَبَةِ", cat: "jar", tag: "Di perpus" }, { id: "l15_x2", text: "فِي الْمَكْتَبَةُ", cat: "jar", tag: "Salah Harakat" }, { id: "l15_x3", text: "فِي الْمَسْجِدِ", cat: "jar", tag: "Di masjid" }, { id: "l15_x4", text: "الطُّلَّابَ", cat: "mubtada", tag: "Nashb" }] },
+
+            // Zona 4 (16–20)
+            { level: 16, zone: 4, prompt: "Di dalam kelas ada seorang siswa", recipe: "Khabar Muqaddam (Hijau di Kanan) + Mubtada Muakhkhar (Nakirah Marfu')", hint: "Susunan dibalik! فِي الْفَصْلِ di Slot 1, طَالِبٌ (nakirah marfu') di Slot 2.", s1: "l16_1", s2: "l16_2", slot1Role: "Khabar Muqaddam", slot2Role: "Mubtada Muakhkhar",
+              irab: [{ word: "فِي الْفَصْلِ", role: "Khabar Muqaddam", desc: "Syibhul jumlah yang didahulukan." }, { word: "طَالِبٌ", role: "Mubtada Muakhkhar", desc: "Nakirah marfu' dengan Dhammah." }],
+              cards: [{ id: "l16_1", text: "فِي الْفَصْلِ", cat: "jar", tag: "Khabar Muqaddam" }, { id: "l16_x1", text: "فِي الْفَصْلُ", cat: "jar", tag: "Salah Harakat" }, { id: "l16_2", text: "طَالِبٌ", cat: "mubtada", tag: "Nakirah Marfu'" }, { id: "l16_x2", text: "طَالِبًا", cat: "mubtada", tag: "Nashb" }, { id: "l16_x3", text: "طَالِبٍ", cat: "mubtada", tag: "Jar" }, { id: "l16_x4", text: "الطَّالِبُ", cat: "mubtada", tag: "Ma'rifah" }] },
+            { level: 17, zone: 4, prompt: "Di atas meja ada sebuah buku", recipe: "Khabar Muqaddam (عَلَى الْمَكْتَبِ) + Mubtada Muakhkhar (كِتَابٌ)", hint: "Letakkan عَلَى الْمَكْتَبِ di Slot 1, كِتَابٌ di Slot 2.", s1: "l17_1", s2: "l17_2", slot1Role: "Khabar Muqaddam", slot2Role: "Mubtada Muakhkhar",
+              irab: [{ word: "عَلَى الْمَكْتَبِ", role: "Khabar Muqaddam", desc: "Jar-majrur di awal kalimat." }, { word: "كِتَابٌ", role: "Mubtada Muakhkhar", desc: "Nakirah marfu' dengan Dhammah." }],
+              cards: [{ id: "l17_1", text: "عَلَى الْمَكْتَبِ", cat: "jar", tag: "Khabar Muqaddam" }, { id: "l17_x1", text: "عَلَى الْمَكْتَبُ", cat: "jar", tag: "Salah Harakat" }, { id: "l17_2", text: "كِتَابٌ", cat: "mubtada", tag: "Nakirah Marfu'" }, { id: "l17_x2", text: "كِتَابًا", cat: "mubtada", tag: "Nashb" }, { id: "l17_x3", text: "كِتَابٍ", cat: "mubtada", tag: "Jar" }, { id: "l17_x4", text: "قَلَمٌ", cat: "mubtada", tag: "Pulpen" }] },
+            { level: 18, zone: 4, prompt: "Di dalam tas ada sebuah pulpen", recipe: "Khabar Muqaddam (فِي الْحَقِيبَةِ) + Mubtada Muakhkhar (قَلَمٌ)", hint: "Mubtada Muakhkhar tetap wajib MARFU' (قَلَمٌ).", s1: "l18_1", s2: "l18_2", slot1Role: "Khabar Muqaddam", slot2Role: "Mubtada Muakhkhar",
+              irab: [{ word: "فِي الْحَقِيبَةِ", role: "Khabar Muqaddam", desc: "Jar-majrur di awal kalimat." }, { word: "قَلَمٌ", role: "Mubtada Muakhkhar", desc: "Nakirah marfu' dengan Dhammah." }],
+              cards: [{ id: "l18_1", text: "فِي الْحَقِيبَةِ", cat: "jar", tag: "Khabar Muqaddam" }, { id: "l18_x1", text: "فِي الْحَقِيبَةَ", cat: "jar", tag: "Salah Harakat" }, { id: "l18_2", text: "قَلَمٌ", cat: "mubtada", tag: "Nakirah Marfu'" }, { id: "l18_x2", text: "قَلَمًا", cat: "mubtada", tag: "Nashb" }, { id: "l18_x3", text: "قَلَمٍ", cat: "mubtada", tag: "Jar" }, { id: "l18_x4", text: "مِسْطَرَةٌ", cat: "mubtada", tag: "Penggaris" }] },
+            { level: 19, zone: 4, prompt: "Di depan sekolah ada sebuah mobil", recipe: "Khabar Muqaddam (أَمَامَ الْمَدْرَسَةِ) + Mubtada Muakhkhar (سَيَّارَةٌ)", hint: "Zharaf makan di Slot 1 + isim nakirah marfu' سَيَّارَةٌ di Slot 2.", s1: "l19_1", s2: "l19_2", slot1Role: "Khabar Muqaddam", slot2Role: "Mubtada Muakhkhar",
+              irab: [{ word: "أَمَامَ الْمَدْرَسَةِ", role: "Khabar Muqaddam", desc: "Zharf makan + mudhaf ilaih." }, { word: "سَيَّارَةٌ", role: "Mubtada Muakhkhar", desc: "Nakirah marfu' dengan Dhammah." }],
+              cards: [{ id: "l19_1", text: "أَمَامَ الْمَدْرَسَةِ", cat: "jar", tag: "Khabar Muqaddam" }, { id: "l19_x1", text: "أَمَامُ الْمَدْرَسَةُ", cat: "jar", tag: "Salah Harakat" }, { id: "l19_2", text: "سَيَّارَةٌ", cat: "mubtada", tag: "Nakirah Marfu'" }, { id: "l19_x2", text: "سَيَّارَةً", cat: "mubtada", tag: "Nashb" }, { id: "l19_x3", text: "سَيَّارَةٍ", cat: "mubtada", tag: "Jar" }, { id: "l19_x4", text: "شَجَرَةٌ", cat: "mubtada", tag: "Pohon" }] },
+            { level: 20, zone: 4, prompt: "Di masjid ada para jamaah/orang shalat", recipe: "Khabar Muqaddam (فِي الْمَسْجِدِ) + Mubtada Muakhkhar (مُصَلُّونَ)", hint: "Mubtada Muakhkhar Jamak Mudzakkar Salim marfu' dengan WAWU (مُصَلُّونَ).", s1: "l20_1", s2: "l20_2", slot1Role: "Khabar Muqaddam", slot2Role: "Mubtada Muakhkhar",
+              irab: [{ word: "فِي الْمَسْجِدِ", role: "Khabar Muqaddam", desc: "Jar-majrur di awal kalimat." }, { word: "مُصَلُّونَ", role: "Mubtada Muakhkhar", desc: "Marfu' dengan Wawu." }],
+              cards: [{ id: "l20_1", text: "فِي الْمَسْجِدِ", cat: "jar", tag: "Khabar Muqaddam" }, { id: "l20_x1", text: "فِي الْمَسْجِدُ", cat: "jar", tag: "Salah Harakat" }, { id: "l20_2", text: "مُصَلُّونَ", cat: "mubtada", tag: "Rafa' • Wawu" }, { id: "l20_x2", text: "مُصَلِّينَ", cat: "mubtada", tag: "Nashb/Jar" }, { id: "l20_x3", text: "مُصَلٍّ", cat: "mubtada", tag: "Mufrad (1)" }, { id: "l20_x4", text: "فِي الْمَدْرَسَةِ", cat: "jar", tag: "Di sekolah" }] },
+
+            // Zona 5 (21–25)
+            { level: 21, zone: 5, prompt: "Sesungguhnya siswa itu rajin", recipe: "إِنَّ + Isim Nashb (Fathah) + Khabar Rafa' (Dhammah)", hint: "Rumus إِنَّ: menashabkan isim (الطَّالِبَ), merafa'kan khabar (مُجْتَهِدٌ).", s1: "l21_1", s2: "l21_2", slot1Role: "Inna + Isimnya", slot2Role: "Khabar Inna",
+              irab: [{ word: "إِنَّ الطَّالِبَ", role: "Harf Taukid + Isim Inna", desc: "Isim Inna manshub Fathah." }, { word: "مُجْتَهِدٌ", role: "Khabar Inna", desc: "Marfu' dengan Dhammah." }],
+              cards: [{ id: "l21_1", text: "إِنَّ الطَّالِبَ", cat: "nawasikh", tag: "Isim Inna (Fathah)" }, { id: "l21_x1", text: "إِنَّ الطَّالِبُ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l21_2", text: "مُجْتَهِدٌ", cat: "khabar", tag: "Khabar Inna (Rafa')" }, { id: "l21_x2", text: "مُجْتَهِدًا", cat: "khabar", tag: "Nashb" }, { id: "l21_x3", text: "الطَّالِبُ", cat: "mubtada", tag: "Tanpa Inna" }, { id: "l21_x4", text: "مُجْتَهِدَةٌ", cat: "khabar", tag: "Muannats" }] },
+            { level: 22, zone: 5, prompt: "Sesungguhnya ilmu itu cahaya", recipe: "إِنَّ + الْعِلْمَ (Fathah) + نُورٌ (Dhammah)", hint: "إِنَّ تَنْصِبُ الْاِسْمَ وَتَرْفَعُ الْخَبَرَ!", s1: "l22_1", s2: "l22_2", slot1Role: "Inna + Isimnya", slot2Role: "Khabar Inna",
+              irab: [{ word: "إِنَّ الْعِلْمَ", role: "Harf Taukid + Isim Inna", desc: "Isim Inna manshub Fathah." }, { word: "نُورٌ", role: "Khabar Inna", desc: "Marfu' dengan Dhammah." }],
+              cards: [{ id: "l22_1", text: "إِنَّ الْعِلْمَ", cat: "nawasikh", tag: "Isim Inna (Fathah)" }, { id: "l22_x1", text: "إِنَّ الْعِلْمُ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l22_2", text: "نُورٌ", cat: "khabar", tag: "Khabar Inna (Rafa')" }, { id: "l22_x2", text: "نُورًا", cat: "khabar", tag: "Nashb" }, { id: "l22_x3", text: "نُورٍ", cat: "khabar", tag: "Jar" }, { id: "l22_x4", text: "الْعِلْمُ", cat: "mubtada", tag: "Tanpa Inna" }] },
+            { level: 23, zone: 5, prompt: "Udara itu (dahulu) dingin", recipe: "كَانَ + Isim Rafa' (Dhammah) + Khabar Nashb (Fathah)", hint: "كَانَ kebalikan إِنَّ: merafa'kan isim (الْجَوُّ), menashabkan khabar (بَارِدًا).", s1: "l23_1", s2: "l23_2", slot1Role: "Kana + Isimnya", slot2Role: "Khabar Kana",
+              irab: [{ word: "كَانَ الْجَوُّ", role: "Fi'il Naqis + Isim Kana", desc: "Isim Kana marfu' Dhammah." }, { word: "بَارِدًا", role: "Khabar Kana", desc: "Khabar Kana manshub Fathah." }],
+              cards: [{ id: "l23_1", text: "كَانَ الْجَوُّ", cat: "nawasikh", tag: "Isim Kana (Rafa')" }, { id: "l23_x1", text: "كَانَ الْجَوَّ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l23_2", text: "بَارِدًا", cat: "khabar", tag: "Khabar Kana (Fathah)" }, { id: "l23_x2", text: "بَارِدٌ", cat: "khabar", tag: "Harus Nashb!" }, { id: "l23_x3", text: "بَارِدٍ", cat: "khabar", tag: "Jar" }, { id: "l23_x4", text: "الْجَوُّ", cat: "mubtada", tag: "Tanpa Kana" }] },
+            { level: 24, zone: 5, prompt: "Siswa itu menjadi rajin", recipe: "أَصْبَحَ + الطَّالِبُ (Rafa') + مُجْتَهِدًا (Nashb)", hint: "أَصْبَحَ saudara كَانَ: isim marfu', khabar manshub.", s1: "l24_1", s2: "l24_2", slot1Role: "Asbaha + Isimnya", slot2Role: "Khabar Asbaha",
+              irab: [{ word: "أَصْبَحَ الطَّالِبُ", role: "Fi'il Naqis + Isim Asbaha", desc: "Marfu' dengan Dhammah." }, { word: "مُجْتَهِدًا", role: "Khabar Asbaha", desc: "Manshub dengan Fathah." }],
+              cards: [{ id: "l24_1", text: "أَصْبَحَ الطَّالِبُ", cat: "nawasikh", tag: "Isim (Rafa')" }, { id: "l24_x1", text: "أَصْبَحَ الطَّالِبَ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l24_2", text: "مُجْتَهِدًا", cat: "khabar", tag: "Khabar (Fathah)" }, { id: "l24_x2", text: "مُجْتَهِدٌ", cat: "khabar", tag: "Harus Nashb!" }, { id: "l24_x3", text: "مُجْتَهِدٍ", cat: "khabar", tag: "Jar" }, { id: "l24_x4", text: "الطَّالِبُ", cat: "mubtada", tag: "Tanpa Asbaha" }] },
+            { level: 25, zone: 5, prompt: "Sesungguhnya Allah Maha Pengampun", recipe: "إِنَّ + اللَّهَ (Fathah) + غَفُورٌ (Dhammah)", hint: "Lafzhul jalalah setelah إِنَّ wajib manshub (اللَّهَ).", s1: "l25_1", s2: "l25_2", slot1Role: "Inna + Isimnya", slot2Role: "Khabar Inna",
+              irab: [{ word: "إِنَّ اللَّهَ", role: "Harf Taukid + Isim Inna", desc: "Isim Inna manshub Fathah." }, { word: "غَفُورٌ", role: "Khabar Inna", desc: "Marfu' dengan Dhammah." }],
+              cards: [{ id: "l25_1", text: "إِنَّ اللَّهَ", cat: "nawasikh", tag: "Isim Inna (Fathah)" }, { id: "l25_x1", text: "إِنَّ اللَّهُ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l25_2", text: "غَفُورٌ", cat: "khabar", tag: "Khabar Inna (Rafa')" }, { id: "l25_x2", text: "غَفُورًا", cat: "khabar", tag: "Nashb" }, { id: "l25_x3", text: "غَفُورٍ", cat: "khabar", tag: "Jar" }, { id: "l25_x4", text: "شَدِيدٌ", cat: "khabar", tag: "Keras" }] },
+
+            // Zona 6 (26–30)
+            { level: 26, zone: 6, prompt: "Para guru itu (dahulu) hadir", recipe: "كَانَ + Jamak Mudzakkar (وْنَ) + Khabar Nashb (يْنَ)", hint: "Isim كَانَ marfu' wawu (وْنَ), khabar manshub ya' (حَاضِرِينَ).", s1: "l26_1", s2: "l26_2", slot1Role: "Kana + Isimnya", slot2Role: "Khabar Kana",
+              irab: [{ word: "كَانَ الْمُدَرِّسُونَ", role: "Fi'il Naqis + Isim Kana", desc: "Marfu' dengan Wawu." }, { word: "حَاضِرِينَ", role: "Khabar Kana", desc: "Manshub dengan Ya'." }],
+              cards: [{ id: "l26_1", text: "كَانَ الْمُدَرِّسُونَ", cat: "nawasikh", tag: "Isim Kana (Wawu)" }, { id: "l26_x1", text: "كَانَ الْمُدَرِّسِينَ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l26_2", text: "حَاضِرِينَ", cat: "khabar", tag: "Khabar Kana (Ya')" }, { id: "l26_x2", text: "حَاضِرُونَ", cat: "khabar", tag: "Harus Nashb!" }, { id: "l26_x3", text: "حَاضِرًا", cat: "khabar", tag: "Mufrad" }, { id: "l26_x4", text: "حَاضِرَاتٍ", cat: "khabar", tag: "Muannats" }] },
+            { level: 27, zone: 6, prompt: "Sesungguhnya dua siswa itu rajin", recipe: "إِنَّ + Isim Mutsanna Nashb (يْنِ) + Khabar Rafa' (انِ)", hint: "Isim إِنَّ mutsanna manshub YA' (الطَّالِبَيْنِ), khabar marfu' ALIF (مُجْتَهِدَانِ).", s1: "l27_1", s2: "l27_2", slot1Role: "Inna + Isimnya", slot2Role: "Khabar Inna",
+              irab: [{ word: "إِنَّ الطَّالِبَيْنِ", role: "Harf Taukid + Isim Inna", desc: "Manshub dengan Ya' (Mutsanna)." }, { word: "مُجْتَهِدَانِ", role: "Khabar Inna", desc: "Marfu' dengan Alif (Mutsanna)." }],
+              cards: [{ id: "l27_1", text: "إِنَّ الطَّالِبَيْنِ", cat: "nawasikh", tag: "Isim Inna (Ya')" }, { id: "l27_x1", text: "إِنَّ الطَّالِبَانِ", cat: "nawasikh", tag: "Harus Nashb!" }, { id: "l27_2", text: "مُجْتَهِدَانِ", cat: "khabar", tag: "Khabar Inna (Alif)" }, { id: "l27_x2", text: "مُجْتَهِدَيْنِ", cat: "khabar", tag: "Harus Rafa'!" }, { id: "l27_x3", text: "مُجْتَهِدُونَ", cat: "khabar", tag: "Jamak" }, { id: "l27_x4", text: "مُجْتَهِدٌ", cat: "khabar", tag: "Mufrad" }] },
+            { level: 28, zone: 6, prompt: "Masjid-masjid itu banyak", recipe: "Jamak Ghairu Aqil (Biru) + Khabar Mufrad Muannats (Kuning)", hint: "Jamak tidak berakal (الْمَسَاجِدُ) dihukumi MUFRAD MUANNATS (كَثِيرَةٌ).", s1: "l28_1", s2: "l28_2", slot1Role: "Mubtada", slot2Role: "Khabar",
+              irab: [{ word: "الْمَسَاجِدُ", role: "Mubtada", desc: "Jamak taksir ghairu aqil, marfu' Dhammah." }, { word: "كَثِيرَةٌ", role: "Khabar Mufrad", desc: "Mufrad muannats." }],
+              cards: [{ id: "l28_1", text: "الْمَسَاجِدُ", cat: "mubtada", tag: "Ghairu Aqil" }, { id: "l28_x1", text: "الْمَسَاجِدَ", cat: "mubtada", tag: "Nashb" }, { id: "l28_2", text: "كَثِيرَةٌ", cat: "khabar", tag: "Mufrad Muannats" }, { id: "l28_x2", text: "كَثِيرُونَ", cat: "khabar", tag: "Untuk Aqil!" }, { id: "l28_x3", text: "كَثِيرٌ", cat: "khabar", tag: "Mudzakkar" }, { id: "l28_x4", text: "كَثِيرَةً", cat: "khabar", tag: "Nashb" }] },
+            { level: 29, zone: 6, prompt: "Sesungguhnya para muslimah itu sabar", recipe: "إِنَّ + Jamak Muannats Nashb (Kasrah!) + Khabar Rafa' (Dhammah)", hint: "Tanda nashab Jamak Muannats Salim adalah KASRAH (الْمُسْلِمَاتِ).", s1: "l29_1", s2: "l29_2", slot1Role: "Inna + Isimnya", slot2Role: "Khabar Inna",
+              irab: [{ word: "إِنَّ الْمُسْلِمَاتِ", role: "Harf Taukid + Isim Inna", desc: "Manshub Kasrah." }, { word: "صَابِرَاتٌ", role: "Khabar Inna", desc: "Marfu' Dhammah." }],
+              cards: [{ id: "l29_1", text: "إِنَّ الْمُسْلِمَاتِ", cat: "nawasikh", tag: "Nashb dgn Kasrah" }, { id: "l29_x1", text: "إِنَّ الْمُسْلِمَاتُ", cat: "nawasikh", tag: "Harus Nashb!" }, { id: "l29_2", text: "صَابِرَاتٌ", cat: "khabar", tag: "Rafa' dgn Dhammah" }, { id: "l29_x2", text: "صَابِرَاتٍ", cat: "khabar", tag: "Harus Rafa'!" }, { id: "l29_x3", text: "صَابِرُونَ", cat: "khabar", tag: "pl lk" }, { id: "l29_x4", text: "صَابِرَةٌ", cat: "khabar", tag: "Mufrad" }] },
+            { level: 30, zone: 6, prompt: "Sesungguhnya di dalam kelas ada para siswa yang rajin", recipe: "FINAL BOSS: إِنَّ + Khabar Muqaddam + Isim Inna Muakhkhar (Nashb)", hint: "FINAL BOSS! إِنَّ فِي الْفَصْلِ di Slot 1, lalu طُلَّابًا مُجْتَهِدِينَ di Slot 2.", s1: "l30_1", s2: "l30_2", slot1Role: "Inna + Khabar Muqaddam", slot2Role: "Isim Inna Muakhkhar",
+              irab: [{ word: "إِنَّ فِي الْفَصْلِ", role: "Inna + Khabar Muqaddam", desc: "Syibhul jumlah posisi khabar Inna." }, { word: "طُلَّابًا مُجْتَهِدِينَ", role: "Isim Inna Muakhkhar + Na'at", desc: "Keduanya manshub (Fathah & Ya')." }],
+              cards: [{ id: "l30_1", text: "إِنَّ فِي الْفَصْلِ", cat: "nawasikh", tag: "Inna + Khabar Muqaddam" }, { id: "l30_x1", text: "إِنَّ فِي الْفَصْلُ", cat: "nawasikh", tag: "Salah Harakat" }, { id: "l30_2", text: "طُلَّابًا مُجْتَهِدِينَ", cat: "mubtada", tag: "Isim Inna Nashb" }, { id: "l30_x2", text: "طُلَّابٌ مُجْتَهِدُونَ", cat: "mubtada", tag: "Harus Nashb!" }, { id: "l30_x3", text: "طُلَّابًا مُجْتَهِدُونَ", cat: "mubtada", tag: "Na'at tak selaras" }, { id: "l30_x4", text: "طَالِبًا مُجْتَهِدًا", cat: "mubtada", tag: "Mufrad (1)" }] }
+        ];
+
+        /* ===================== STATE & LOCALSTORAGE ===================== */
+        const STORAGE_KEY = 'nahwucraft_town_30_v2';
+        let save = { name: 'Koki Nahwu', cls: 'MTs', unlockedMax: 1, stars: {}, coins: 150, gems: 5, avatar: '👩‍🍳', ownedAvatars: ['👩‍🍳'], hintTokens: 2 };
+        let gameMode = 'belajar';
+        let gundulMode = false;
+        let currentIdx = 0;
+        let slot1Card = null;
+        let slot2Card = null;
+        let attempts = 0;
+        let usedHint = false;
+        let hearts = 3;
+        let timerVal = 35;
+        let timerInt = null;
+        let isMuted = false;
+
+        const SHOP_AVATARS = [
+            { emoji: '👩‍🍳', name: 'Koki Hijab Pastel', cost: 0 },
+            { emoji: '🧑‍🍳', name: 'Koki Berpeci', cost: 100 },
+            { emoji: '👨‍🍳', name: 'Koki Topi Chef', cost: 180 },
+            { emoji: '🌟', name: 'Koki Bintang Emas', cost: 300 }
+        ];
+
+        function stripTrailingHarakat(arabic) {
+            return arabic.split(' ').map(w => w.replace(/[\u064B-\u0652\u0670]+$/g, '')).join(' ');
+        }
+        function displayArabicText(text) {
+            return gundulMode ? stripTrailingHarakat(text) : text;
+        }
+
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new Ctx();
+                } catch (e) {}
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+        function playTone(freq, dur, type = 'sine', gainVal = 0.08, delay = 0) {
+            if (isMuted) return;
+            ensureAudio();
+            if (!audioCtx) return;
+            try {
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = type;
+                o.frequency.value = freq;
+                g.gain.value = gainVal;
+                o.connect(g);
+                g.connect(audioCtx.destination);
+                const now = audioCtx.currentTime + delay;
+                o.start(now);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+                o.stop(now + dur);
+            } catch (e) {}
+        }
+        const sfxClick = () => playTone(560, 0.06, 'triangle', 0.06);
+        const sfxWrong = () => { playTone(210, 0.14, 'sawtooth', 0.07); playTone(160, 0.2, 'sawtooth', 0.06, 0.12); };
+        const sfxWin = () => { playTone(523, 0.11); playTone(659, 0.11, 'sine', 0.08, 0.1); playTone(784, 0.22, 'sine', 0.09, 0.2); };
+        const sfxZone = () => { playTone(523, 0.1); playTone(659, 0.1, 'sine', 0.08, 0.09); playTone(784, 0.1, 'sine', 0.08, 0.18); playTone(1046, 0.35, 'triangle', 0.1, 0.27); };
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('btnMute').textContent = isMuted ? '🔇 Mute' : '🔊 SFX';
+            if (!isMuted) sfxClick();
+        }
+        function speakArabic(text) {
+            if (!('speechSynthesis' in window)) return showToast('Browser tidak mendukung audio.');
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ar-SA';
+                u.rate = 0.85;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        /* ===================== SAVE / LOAD ===================== */
+        function loadSave() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    save = {
+                        name: p.name || 'Koki Nahwu',
+                        cls: p.cls || 'MTs',
+                        unlockedMax: Math.min(30, Math.max(1, Number(p.unlockedMax) || 1)),
+                        stars: p.stars || {},
+                        coins: Number.isFinite(p.coins) ? p.coins : 150,
+                        gems: Number.isFinite(p.gems) ? p.gems : 5,
+                        avatar: p.avatar || '👩‍🍳',
+                        ownedAvatars: Array.isArray(p.ownedAvatars) && p.ownedAvatars.length ? p.ownedAvatars : ['👩‍🍳'],
+                        hintTokens: Number.isFinite(p.hintTokens) ? p.hintTokens : 2
+                    };
+                }
+            } catch (e) {}
+            updateHUD();
+            renderTownMap();
+        }
+        function persistSave() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) {}
+            updateHUD();
+        }
+        function getTotalStars() {
+            return Object.values(save.stars).reduce((a, b) => a + (Number(b) || 0), 0);
+        }
+        function getCompletedCount() {
+            return Object.values(save.stars).filter(v => Number(v) > 0).length;
+        }
+        function updateHUD() {
+            const done = getCompletedCount();
+            const chefActive = Math.min(6, 1 + Math.floor(done / 5));
+            document.getElementById('hudPlayerName').textContent = save.name || 'Koki Nahwu';
+            document.getElementById('hudAvatarIcon').textContent = save.avatar || '👩‍🍳';
+            document.getElementById('hudPlayerLv').textContent = Math.max(1, 1 + Math.floor(done / 2));
+            document.getElementById('hudCoins').textContent = save.coins.toLocaleString('id-ID');
+            document.getElementById('hudGems').textContent = save.gems;
+            const slotEl = document.getElementById('hudChefSlots');
+            if (slotEl) slotEl.textContent = `${chefActive}/6`;
+            document.getElementById('hudStarCount').textContent = `${done}/30`;
+            document.getElementById('hudStarBar').style.width = `${Math.round((done / 30) * 100)}%`;
+        }
+
+        function scrollToDistrict(id) {
+            sfxClick();
+            const el = document.getElementById(`district_sec_${id}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        /* ===================== RENDER ISOMETRIC TOWN MAP ===================== */
+        function renderTownMap() {
+            const container = document.getElementById('townMapContainer');
+            container.innerHTML = '';
+
+            ZONES.forEach(z => {
+                const section = document.createElement('div');
+                section.id = `district_sec_${z.id}`;
+                section.className = 'cartoon-box bg-[#ecfccb]/95 rounded-[2rem] p-4 sm:p-5 relative overflow-hidden scroll-mt-24';
+
+                section.innerHTML = `
+                    <!-- District Sign Banner -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-10 h-10 rounded-2xl bg-white border-[3px] border-[#3f2b1d] flex items-center justify-center text-2xl animate-float">${z.deco}</span>
+                            <div>
+                                <h2 class="font-title text-lg sm:text-xl font-bold text-[#3f2b1d]">${z.name}</h2>
+                                <p class="text-[11px] sm:text-xs font-extrabold text-lime-900">${z.desc}</p>
+                            </div>
+                        </div>
+                        <span class="cartoon-pill px-3 py-1 rounded-full text-[11px] font-black">
+                            Kedai ${z.range[0]}–${z.range[1]}
+                        </span>
+                    </div>
+
+                    <!-- Cream Walking Path holding the 5 cute food stall nodes -->
+                    <div class="cream-path rounded-3xl p-3 sm:p-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" id="district_${z.id}"></div>
+                    </div>
+                `;
+                container.appendChild(section);
+                const grid = section.querySelector(`#district_${z.id}`);
+
+                for (let lvl = z.range[0]; lvl <= z.range[1]; lvl++) {
+                    const localIdx = lvl - z.range[0];
+                    const unlocked = lvl <= save.unlockedMax;
+                    const isNext = lvl === save.unlockedMax && !(Number(save.stars[lvl]) > 0);
+                    const st = Number(save.stars[lvl]) || 0;
+                    const icon = z.icons[localIdx] || '🍲';
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = !unlocked;
+                    btn.className = unlocked
+                        ? `stall-node rounded-2xl bg-[#fff8e7] text-center overflow-hidden cursor-pointer ${isNext ? 'stall-active-pulse' : ''}`
+                        : 'stall-node rounded-2xl bg-slate-200 text-center overflow-hidden opacity-70 cursor-not-allowed';
+
+                    btn.innerHTML = `
+                        <div class="stall-awning ${unlocked ? z.awning : 'opacity-40'}"></div>
+                        ${isNext ? '<span class="absolute top-1.5 right-1.5 bg-amber-400 border border-[#3f2b1d] text-[9px] font-black px-1.5 py-0.5 rounded-full">NEXT!</span>' : ''}
+                        <div class="p-2.5 sm:p-3 flex flex-col items-center">
+                            <div class="text-3xl sm:text-4xl mb-1 ${unlocked ? '' : 'grayscale'}">${unlocked ? icon : '🔒'}</div>
+                            <div class="font-title text-sm sm:text-base font-bold text-[#3f2b1d]">Kedai ${lvl}</div>
+                            <div class="text-[11px] mt-0.5">${unlocked ? ('⭐'.repeat(st) + '☆'.repeat(3 - st)) : 'Terkunci'}</div>
+                        </div>
+                    `;
+                    if (unlocked) btn.onclick = () => openGameModal(lvl - 1);
+                    grid.appendChild(btn);
+                }
+            });
+        }
+
+        /* ===================== MODALS & CONTROLS ===================== */
+        function openProfileModal() {
+            sfxClick();
+            document.getElementById('inputName').value = save.name;
+            document.getElementById('inputClass').value = save.cls;
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+        function saveProfile() {
+            sfxClick();
+            save.name = document.getElementById('inputName').value.trim() || 'Koki Nahwu';
+            save.cls = document.getElementById('inputClass').value.trim() || 'MTs';
+            persistSave();
+            closeModal('profileModal');
+            showToast('Profil Koki berhasil disimpan!');
+        }
+        function closeModal(id) {
+            sfxClick();
+            document.getElementById(id).classList.add('hidden');
+        }
+        function toggleGameMode() {
+            sfxClick();
+            gameMode = gameMode === 'belajar' ? 'tantangan' : 'belajar';
+            const btn = document.getElementById('btnModeToggle');
+            if (gameMode === 'tantangan') {
+                btn.textContent = '⚡ Mode: Tantangan';
+                btn.className = 'cartoon-btn bg-orange-400 text-[#3f2b1d] rounded-2xl px-3.5 py-2 text-xs font-black';
+                showToast('Mode Tantangan aktif: Timer 35s + 3 Nyawa!');
+            } else {
+                btn.textContent = '📚 Mode: Belajar';
+                btn.className = 'cartoon-btn bg-emerald-400 text-[#3f2b1d] rounded-2xl px-3.5 py-2 text-xs font-black';
+                showToast('Mode Belajar aktif: Santai tanpa timer.');
+            }
+        }
+        function unlockAllLevels() {
+            sfxZone();
+            save.unlockedMax = 30;
+            persistSave();
+            renderTownMap();
+            showToast('Mode Guru Aktif: Semua 30 Kedai terbuka!');
+        }
+        function resetProgress() {
+            sfxClick();
+            save = { name: 'Koki Nahwu', cls: 'MTs', unlockedMax: 1, stars: {}, coins: 150, gems: 5, avatar: '👩‍🍳', ownedAvatars: ['👩‍🍳'], hintTokens: 2 };
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            updateHUD();
+            renderTownMap();
+            showToast('Progres berhasil direset!');
+        }
+
+        /* ===================== BUKU RESEP NAHWU ===================== */
+        function openRecipeBook() {
+            sfxClick();
+            document.getElementById('recipeBookModal').classList.remove('hidden');
+            switchRecipeTab('rumus');
+        }
+        function switchRecipeTab(tab) {
+            sfxClick();
+            ['rumus', 'tathabuq', 'jar', 'nawasikh'].forEach(t => {
+                const btn = document.getElementById(`tabBtn_${t}`);
+                btn.className = t === tab
+                    ? 'cartoon-btn bg-amber-400 text-[#3f2b1d] px-3 py-1.5 rounded-xl text-xs font-black'
+                    : 'cartoon-btn bg-white text-[#3f2b1d] px-3 py-1.5 rounded-xl text-xs font-black';
+            });
+            const box = document.getElementById('recipeTabContent');
+            if (tab === 'rumus') {
+                box.innerHTML = `
+                    <p><strong>1. Rumus Dasar Jumlah Ismiyyah:</strong></p>
+                    <div class="p-3 rounded-xl bg-blue-50 border-2 border-blue-200 arabic-text text-xl text-center">مُبْتَدَأٌ (مَرْفُوعٌ) + خَبَرٌ (مَرْفُوعٌ)</div>
+                    <p>• <strong>Mubtada</strong> umumnya isim <em>ma'rifah</em> (pakai ال) dan berstatus <strong>Rafa'</strong> (Dhammah / Alif / Wawu).</p>
+                    <p>• <strong>Khabar Mufrad</strong> umumnya isim <em>nakirah</em> (tanwin) yang melengkapi makna Mubtada.</p>
+                `;
+            } else if (tab === 'tathabuq') {
+                box.innerHTML = `
+                    <p><strong>Wajib Selaras Jenis (Mudzakkar/Muannats) &amp; Bilangan:</strong></p>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-2 rounded-xl bg-amber-50 border border-amber-300"><strong>Mufrad lk:</strong> الطَّالِبُ مُجْتَهِدٌ (ـُ / ـٌ)</div>
+                        <div class="p-2 rounded-xl bg-amber-50 border border-amber-300"><strong>Mufrad pr:</strong> الطَّالِبَةُ مُجْتَهِدَةٌ (ـةُ / ـةٌ)</div>
+                        <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-300"><strong>Mutsanna lk:</strong> ـَانِ / ـَانِ</div>
+                        <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-300"><strong>Mutsanna pr:</strong> ـتَانِ / ـتَانِ</div>
+                        <div class="p-2 rounded-xl bg-sky-50 border border-sky-300"><strong>Jamak lk:</strong> ـوْنَ / ـوْنَ</div>
+                        <div class="p-2 rounded-xl bg-sky-50 border border-sky-300"><strong>Jamak pr:</strong> ـاتُ / ـاتٌ</div>
+                    </div>
+                `;
+            } else if (tab === 'jar') {
+                box.innerHTML = `
+                    <p><strong>Khabar Syibhul Jumlah (Jar–Majrur &amp; Zharaf Makan):</strong></p>
+                    <p>• <strong>Huruf Jar:</strong> <span class="arabic-text text-lg">فِي</span> (di dalam), <span class="arabic-text text-lg">عَلَى</span> (di atas), <span class="arabic-text text-lg">إِلَى</span> (ke), <span class="arabic-text text-lg">مِنْ</span> (dari). Isim sesudahnya <strong>WAJIB Kasrah (Majrur)</strong>.</p>
+                    <p>• <strong>Zharaf Makan:</strong> <span class="arabic-text text-lg">أَمَامَ</span> (di depan), <span class="arabic-text text-lg">خَلْفَ</span> (di belakang), <span class="arabic-text text-lg">فَوْقَ</span> (di atas), <span class="arabic-text text-lg">تَحْتَ</span> (di bawah).</p>
+                `;
+            } else {
+                box.innerHTML = `
+                    <p><strong>Rumus Nawasikh (إِنَّ &amp; كَانَ):</strong></p>
+                    <div class="p-2.5 rounded-xl bg-rose-50 border-2 border-rose-200">
+                        <strong>إِنَّ (Inna):</strong> Menashabkan Isim (Fathah / Ya' / Kasrah) + Merafa'kan Khabar (Dhammah / Alif / Wawu).<br>
+                        <span class="arabic-text text-lg">إِنَّ الطَّالِبَ مُجْتَهِدٌ</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-orange-50 border-2 border-orange-200">
+                        <strong>كَانَ / أَصْبَحَ (Kana):</strong> Merafa'kan Isim + Menashabkan Khabar.<br>
+                        <span class="arabic-text text-lg">كَانَ الْجَوُّ بَارِدًا</span>
+                    </div>
+                `;
+            }
+        }
+
+        /* ===================== TOKO & POWER-UP KOIN ===================== */
+        function openShopModal() {
+            sfxClick();
+            renderShop();
+            document.getElementById('shopModal').classList.remove('hidden');
+        }
+        function renderShop() {
+            document.getElementById('shopCoins').textContent = save.coins.toLocaleString('id-ID');
+            document.getElementById('shopGems').textContent = save.gems;
+            document.getElementById('shopHintStock').textContent = save.hintTokens || 0;
+            const grid = document.getElementById('shopAvatarsGrid');
+            grid.innerHTML = SHOP_AVATARS.map(av => {
+                const owned = save.ownedAvatars.includes(av.emoji);
+                const equipped = save.avatar === av.emoji;
+                return `
+                    <div class="bg-white border-[3px] border-[#3f2b1d] rounded-2xl p-2.5 text-center flex flex-col items-center gap-1.5">
+                        <div class="text-3xl">${av.emoji}</div>
+                        <div class="text-[11px] font-black leading-tight">${av.name}</div>
+                        <button type="button" onclick="handleAvatarAction('${av.emoji}', ${av.cost})"
+                            class="cartoon-btn w-full py-1 rounded-xl text-[11px] font-black ${equipped ? 'bg-emerald-300' : (owned ? 'bg-amber-200' : 'bg-pink-300')}">
+                            ${equipped ? 'Dipakai ✅' : (owned ? 'Pakai' : `${av.cost} 🪙`)}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+        function buyHintPack() {
+            if (save.coins < 50) return showToast('Koin belum cukup (butuh 50 🪙)!');
+            save.coins -= 50;
+            save.hintTokens = (save.hintTokens || 0) + 1;
+            persistSave();
+            renderShop();
+            sfxWin();
+            showToast('Berhasil membeli 1 Hint Otomatis! 💡');
+        }
+        function buyUnlockNext() {
+            if (save.unlockedMax >= 30) return showToast('Semua 30 Kedai sudah terbuka!');
+            if (save.gems < 3) return showToast('Permata belum cukup (butuh 3 💎)!');
+            save.gems -= 3;
+            save.unlockedMax += 1;
+            persistSave();
+            renderTownMap();
+            renderShop();
+            sfxZone();
+            showToast(`Kedai #${save.unlockedMax} berhasil dibuka!`);
+        }
+        function handleAvatarAction(emoji, cost) {
+            if (save.ownedAvatars.includes(emoji)) {
+                save.avatar = emoji;
+                persistSave();
+                renderShop();
+                sfxClick();
+                return showToast('Avatar Koki diganti!');
+            }
+            if (save.coins < cost) return showToast(`Koin kurang! Butuh ${cost} 🪙`);
+            save.coins -= cost;
+            save.ownedAvatars.push(emoji);
+            save.avatar = emoji;
+            persistSave();
+            renderShop();
+            sfxWin();
+            showToast('Avatar baru berhasil dibeli & dipakai! 🎉');
+        }
+
+        function toggleGundulMode() {
+            sfxClick();
+            gundulMode = !gundulMode;
+            const btn = document.getElementById('btnGundul');
+            btn.textContent = gundulMode ? '🙈 Mode Gundul: ON' : '👁️ Mode Gundul: OFF';
+            btn.className = gundulMode
+                ? 'cartoon-btn bg-purple-500 text-white rounded-xl px-3 py-2 text-xs font-black'
+                : 'cartoon-btn bg-purple-100 text-purple-900 rounded-xl px-3 py-2 text-xs font-black';
+            renderCards(LEVELS[currentIdx].cards);
+            updateSlotsUI();
+            showToast(gundulMode ? 'Mode Gundul aktif: harakat akhir disembunyikan!' : 'Harakat akhir ditampilkan kembali.');
+        }
+
+        /* ===================== GAMEPLAY MODAL ===================== */
+        function openGameModal(idx) {
+            sfxClick();
+            currentIdx = idx;
+            slot1Card = null;
+            slot2Card = null;
+            attempts = 0;
+            usedHint = false;
+            hearts = 3;
+
+            const lvl = LEVELS[idx];
+            const z = ZONES.find(item => item.id === lvl.zone);
+            const icon = z ? z.icons[lvl.level - z.range[0]] : '🍜';
+
+            document.getElementById('gmStallIcon').textContent = icon;
+            document.getElementById('gmZoneName').textContent = z ? z.name : `Distrik ${lvl.zone}`;
+            document.getElementById('gmLevelNum').textContent = lvl.level;
+            document.getElementById('gmPrompt').textContent = lvl.prompt;
+            document.getElementById('gmRecipe').textContent = `Resep: ${lvl.recipe}`;
+            document.getElementById('gmSlot1Label').textContent = `Slot 1 • ${lvl.slot1Role}`;
+            document.getElementById('gmSlot2Label').textContent = `Slot 2 • ${lvl.slot2Role}`;
+            document.getElementById('gmHintBox').textContent = `💡 Hint: ${lvl.hint}`;
+            document.getElementById('gmHintBox').classList.add('hidden');
+            document.getElementById('gmFeedback').classList.add('hidden');
+            document.getElementById('gmReceipt').classList.add('hidden');
+            document.getElementById('btnCheck').disabled = false;
+            const custEl = document.getElementById('gmCustomerEmoji');
+            if (custEl) custEl.textContent = '🤔';
+            const htEl = document.getElementById('gmHintTokens');
+            if (htEl) htEl.textContent = save.hintTokens || 0;
+            const gBtn = document.getElementById('btnGundul');
+            if (gBtn) {
+                gBtn.textContent = gundulMode ? '🙈 Mode Gundul: ON' : '👁️ Mode Gundul: OFF';
+                gBtn.className = gundulMode
+                    ? 'cartoon-btn bg-purple-500 text-white rounded-xl px-3 py-2 text-xs font-black'
+                    : 'cartoon-btn bg-purple-100 text-purple-900 rounded-xl px-3 py-2 text-xs font-black';
+            }
+
+            renderCards(lvl.cards);
+            updateSlotsUI();
+            document.getElementById('gameModal').classList.remove('hidden');
+
+            const timerPill = document.getElementById('gmTimerPill');
+            const heartsPill = document.getElementById('gmHeartsPill');
+            if (gameMode === 'tantangan') {
+                timerPill.classList.remove('hidden');
+                heartsPill.classList.remove('hidden');
+                heartsPill.textContent = '❤️❤️❤️';
+                startTimer();
+            } else {
+                timerPill.classList.add('hidden');
+                heartsPill.classList.add('hidden');
+                stopTimer();
+            }
+        }
+        function closeGameModal() {
+            stopTimer();
+            closeModal('gameModal');
+        }
+        function startTimer() {
+            stopTimer();
+            timerVal = 35;
+            document.getElementById('gmTimerVal').textContent = `${timerVal}s`;
+            timerInt = setInterval(() => {
+                timerVal--;
+                document.getElementById('gmTimerVal').textContent = `${timerVal}s`;
+                if (timerVal <= 0) {
+                    stopTimer();
+                    handleWrong('Waktu habis! Ayo coba lagi dengan lebih cepat.');
+                }
+            }, 1000);
+        }
+        function stopTimer() {
+            if (timerInt) { clearInterval(timerInt); timerInt = null; }
+        }
+        function shuffle(arr) {
+            const c = [...arr];
+            for (let i = c.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [c[i], c[j]] = [c[j], c[i]];
+            }
+            return c;
+        }
+        function catStyle(cat) {
+            if (cat === 'mubtada') return 'bg-blue-100 border-[#3f2b1d] text-blue-950 hover:bg-blue-200';
+            if (cat === 'khabar') return 'bg-amber-100 border-[#3f2b1d] text-amber-950 hover:bg-amber-200';
+            if (cat === 'jar') return 'bg-emerald-100 border-[#3f2b1d] text-emerald-950 hover:bg-emerald-200';
+            return 'bg-rose-100 border-[#3f2b1d] text-rose-950 hover:bg-rose-200';
+        }
+        function getProgressiveTag(card, zone) {
+            if (zone <= 1) {
+                if (card.cat === 'mubtada') return 'Isim';
+                if (card.cat === 'khabar') return 'Khabar';
+                if (card.cat === 'jar') return 'Jar / Zharaf';
+                return 'Nawasikh';
+            }
+            if (zone <= 3) return 'Baca Harakat!';
+            return 'Tebak Sendiri';
+        }
+        function renderCards(cards) {
+            const pool = document.getElementById('gmCardsPool');
+            pool.innerHTML = '';
+            const zone = LEVELS[currentIdx].zone;
+            shuffle(cards).forEach(card => {
+                const div = document.createElement('div');
+                div.className = `rounded-2xl border-[3px] shadow-[0_3px_0_0_#3f2b1d] p-2 flex flex-col justify-between gap-1 ${catStyle(card.cat)}`;
+                div.innerHTML = `
+                    <button type="button" class="w-full text-center py-0.5" onclick='selectCard(${JSON.stringify(card).replace(/'/g, "&#39;")})'>
+                        <div class="arabic-text text-2xl sm:text-3xl font-bold leading-snug">${displayArabicText(card.text)}</div>
+                    </button>
+                    <div class="flex items-center justify-between gap-1 pt-1 border-t-2 border-black/10">
+                        <span class="text-[10px] font-black truncate opacity-80">${getProgressiveTag(card, zone)}</span>
+                        <button type="button" onclick="event.stopPropagation(); speakArabic('${card.text}')"
+                            class="text-[11px] font-black bg-white border border-[#3f2b1d] px-1.5 py-0.5 rounded-lg">🔊</button>
+                    </div>
+                `;
+                pool.appendChild(div);
+            });
+        }
+        function selectCard(card) {
+            sfxClick();
+            if (!slot1Card) {
+                slot1Card = card;
+            } else if (!slot2Card) {
+                slot2Card = card;
+            } else {
+                slot2Card = card;
+            }
+            updateSlotsUI();
+        }
+        function clearSlot(n) {
+            sfxClick();
+            if (n === 1) slot1Card = null;
+            else slot2Card = null;
+            updateSlotsUI();
+        }
+        function clearAllSlots() {
+            sfxClick();
+            slot1Card = null;
+            slot2Card = null;
+            updateSlotsUI();
+        }
+        function updateSlotsUI() {
+            document.getElementById('gmSlot1Text').textContent = slot1Card ? displayArabicText(slot1Card.text) : '—';
+            document.getElementById('gmSlot1Text').className = `arabic-text text-2xl sm:text-3xl font-bold mt-0.5 ${slot1Card ? 'text-[#3f2b1d]' : 'text-slate-300'}`;
+            document.getElementById('gmSlot2Text').textContent = slot2Card ? displayArabicText(slot2Card.text) : '—';
+            document.getElementById('gmSlot2Text').className = `arabic-text text-2xl sm:text-3xl font-bold mt-0.5 ${slot2Card ? 'text-[#3f2b1d]' : 'text-slate-300'}`;
+
+            const wrap = document.getElementById('gmPreviewWrap');
+            if (slot1Card && slot2Card) {
+                wrap.classList.remove('hidden');
+                document.getElementById('gmPreviewText').textContent = displayArabicText(`${slot1Card.text} ${slot2Card.text}`);
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+        function toggleHint() {
+            sfxClick();
+            const hb = document.getElementById('gmHintBox');
+            if (hb.classList.contains('hidden')) { hb.classList.remove('hidden'); usedHint = true; }
+            else hb.classList.add('hidden');
+        }
+        function useAutoHint() {
+            const tokens = Number(save.hintTokens) || 0;
+            if (tokens <= 0) {
+                return showToast('Stok Hint Otomatis habis! Beli di 🛒 Toko (50 🪙).');
+            }
+            const lvl = LEVELS[currentIdx];
+            const c1 = lvl.cards.find(c => c.id === lvl.s1);
+            if (!c1) return;
+            save.hintTokens = tokens - 1;
+            usedHint = true;
+            slot1Card = c1;
+            persistSave();
+            updateSlotsUI();
+            const htEl = document.getElementById('gmHintTokens');
+            if (htEl) htEl.textContent = save.hintTokens;
+            sfxWin();
+            showToast('Hint Otomatis dipakai: Slot 1 sudah terisi benar! ⚡');
+        }
+        function speakTargetSentence() {
+            const lvl = LEVELS[currentIdx];
+            const c1 = lvl.cards.find(c => c.id === lvl.s1);
+            const c2 = lvl.cards.find(c => c.id === lvl.s2);
+            if (c1 && c2) speakArabic(`${c1.text} ${c2.text}`);
+        }
+        function speakAssembled() {
+            if (slot1Card && slot2Card) speakArabic(`${slot1Card.text} ${slot2Card.text}`);
+        }
+
+        function checkAnswer() {
+            if (!slot1Card || !slot2Card) return showToast('Isi kedua slot terlebih dahulu!');
+            const lvl = LEVELS[currentIdx];
+            attempts++;
+
+            if (slot1Card.id === lvl.s1 && slot2Card.id === lvl.s2) {
+                stopTimer();
+                document.getElementById('gmFeedback').classList.add('hidden');
+                document.getElementById('btnCheck').disabled = true;
+                const custEl = document.getElementById('gmCustomerEmoji');
+                if (custEl) custEl.textContent = '😋';
+                const earnedStars = (attempts === 1 && !usedHint) ? 3 : (attempts <= 2 ? 2 : 1);
+                const gainCoins = earnedStars * 50;
+                const gainGems = (lvl.level % 5 === 0) ? 3 : (earnedStars === 3 ? 1 : 0);
+
+                save.coins += gainCoins;
+                save.gems += gainGems;
+                if (earnedStars > (Number(save.stars[lvl.level]) || 0)) save.stars[lvl.level] = earnedStars;
+                if (lvl.level + 1 <= 30 && lvl.level + 1 > save.unlockedMax) save.unlockedMax = lvl.level + 1;
+                persistSave();
+                renderTownMap();
+
+                if (lvl.level % 5 === 0) { sfxZone(); launchConfetti(); }
+                else sfxWin();
+
+                document.getElementById('gmReceiptStars').textContent = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
+                document.getElementById('gmGainCoins').textContent = gainCoins;
+                document.getElementById('gmGainGemsWrap').classList.toggle('hidden', gainGems <= 0);
+                document.getElementById('gmGainGems').textContent = gainGems;
+                document.getElementById('gmReceiptArabic').textContent = `${slot1Card.text} ${slot2Card.text}`;
+                document.getElementById('gmReceiptIrab').innerHTML = lvl.irab.map(it => `
+                    <div class="bg-white border-2 border-[#3f2b1d] rounded-2xl p-2.5">
+                        <div class="arabic-text text-xl font-bold text-[#3f2b1d]">${it.word}</div>
+                        <div class="text-xs font-black text-emerald-700">${it.role}</div>
+                        <div class="text-[11px] font-bold text-slate-600">${it.desc}</div>
+                    </div>
+                `).join('');
+                document.getElementById('btnNextLevel').textContent = lvl.level === 30 ? 'Lihat Sertifikat 🏆' : 'Kedai Berikutnya ➡️';
+                document.getElementById('gmReceipt').classList.remove('hidden');
+                speakArabic(`${slot1Card.text} ${slot2Card.text}`);
+            } else {
+                let diag = lvl.hint;
+                if (slot1Card.id === lvl.s2 && slot2Card.id === lvl.s1) {
+                    diag = 'Posisi kata terbalik! Tukar Slot 1 (Kanan) dan Slot 2 (Kiri).';
+                } else if (lvl.level === 2 && slot2Card.id === 'l2_x3') {
+                    diag = 'Secara nahwu الْكِتَابُ قَدِيمٌ BENAR, tetapi artinya "Buku itu lama", sedangkan pesanan meminta "Buku itu baru" (جَدِيدٌ)!';
+                } else if (slot1Card.cat === 'nawasikh' || slot2Card.cat === 'nawasikh') {
+                    diag = 'Cek aturan Nawasikh (إِنَّ menashabkan isim, كَانَ menashabkan khabar)!';
+                } else if (/Muannats|Mudzakkar/i.test(slot2Card.tag) || /Muannats|Mudzakkar/i.test(slot1Card.tag)) {
+                    diag = 'Kesalahan Gender (Mudzakkar/Muannats)! Samakan jenis Mubtada dan Khabar.';
+                } else if (/Mufrad|Jamak|Mutsanna|2 |pl /i.test(slot1Card.tag + ' ' + slot2Card.tag)) {
+                    diag = 'Kesalahan Bilangan (Tathabuq)! Cek kesesuaian Mufrad/Mutsanna/Jamak.';
+                }
+                handleWrong(diag);
+            }
+        }
+        function handleWrong(msg) {
+            sfxWrong();
+            const custEl = document.getElementById('gmCustomerEmoji');
+            if (custEl) custEl.textContent = '😅';
+            const board = document.getElementById('gmBoard');
+            board.classList.remove('animate-shake');
+            void board.offsetWidth;
+            board.classList.add('animate-shake');
+
+            const fb = document.getElementById('gmFeedback');
+            fb.innerHTML = `❌ ${msg}`;
+            fb.classList.remove('hidden');
+
+            if (gameMode === 'tantangan') {
+                hearts--;
+                document.getElementById('gmHeartsPill').textContent = '❤️'.repeat(Math.max(0, hearts)) + '🖤'.repeat(Math.max(0, 3 - hearts));
+                if (hearts <= 0) {
+                    stopTimer();
+                    showToast('Nyawa habis! Coba lagi kedai ini.');
+                    setTimeout(() => closeGameModal(), 1000);
+                } else {
+                    startTimer();
+                }
+            }
+        }
+        function nextLevel() {
+            if (currentIdx + 1 < LEVELS.length) openGameModal(currentIdx + 1);
+            else { closeGameModal(); launchConfetti(); openSummaryModal(); }
+        }
+
+        /* ===================== SANDBOX & SUMMARY ===================== */
+        function openSandboxModal() {
+            sfxClick();
+            document.getElementById('sandboxModal').classList.remove('hidden');
+            evaluateSandbox();
+        }
+        function evaluateSandbox() {
+            const [mWord, mG, mN] = document.getElementById('sbMubtada').value.split('|');
+            const [kWord, kG, kN, kType] = document.getElementById('sbKhabar').value.split('|');
+            const res = document.getElementById('sbResult');
+            const sentence = `${mWord} ${kWord}`;
+            let ok = false, note = '';
+            if (kType === 'j') { ok = true; note = 'Benar! Khabar Syibhul Jumlah (Jar-Majrur) cocok dengan Mubtada jenis & jumlah apa saja.'; }
+            else if (mG === kG && mN === kN) { ok = true; note = 'Benar! Mubtada & Khabar Mufrad sudah selaras (tathabuq).'; }
+            else { note = 'Belum selaras (tidak tathabuq)! Cek mudzakkar/muannats & mufrad/mutsanna/jamak.'; }
+            res.className = `p-4 rounded-2xl border-[3px] border-[#3f2b1d] text-center space-y-2 ${ok ? 'bg-emerald-100' : 'bg-rose-100'}`;
+            res.innerHTML = `
+                <div class="arabic-text text-3xl sm:text-4xl font-bold text-[#3f2b1d]">${sentence}</div>
+                <div class="text-xs sm:text-sm font-black">${ok ? '✅' : '❌'} ${note}</div>
+                <button type="button" onclick="speakArabic('${sentence}')" class="cartoon-btn bg-white px-3.5 py-1.5 rounded-xl text-xs font-black">🔊 Lafalkan</button>
+            `;
+        }
+        function openSummaryModal() {
+            sfxClick();
+            const done = getCompletedCount();
+            const stars = getTotalStars();
+            document.getElementById('sumName').textContent = save.name || 'Koki Nahwu';
+            document.getElementById('sumClass').textContent = save.cls || 'MTs';
+            document.getElementById('sumLevels').textContent = `${done} / 30`;
+            document.getElementById('sumStars').textContent = `⭐ ${stars} / 90`;
+            document.getElementById('sumCoins').textContent = save.coins.toLocaleString('id-ID');
+            document.getElementById('sumGems').textContent = save.gems;
+            let pred = 'Koki Nahwu Pemula';
+            if (done >= 30 && stars >= 80) pred = 'Master Chef Jalan Kuliner Nahwu 🏆';
+            else if (done >= 20) pred = 'Ahli Nahwu Hebat ⭐';
+            else if (done >= 10) pred = 'Koki Nahwu Berbakat 🍲';
+            document.getElementById('sumPredikat').textContent = `Predikat: ${pred}`;
+            document.getElementById('summaryModal').classList.remove('hidden');
+        }
+
+        /* ===================== CONFETTI, TOAST & COPY ===================== */
+        function launchConfetti() {
+            const c = document.getElementById('confettiContainer');
+            const colors = ['#facc15', '#4ade80', '#38bdf8', '#fb7185', '#c084fc'];
+            for (let i = 0; i < 42; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-piece';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.backgroundColor = colors[i % colors.length];
+                p.style.animationDelay = (Math.random() * 0.5) + 's';
+                c.appendChild(p);
+                setTimeout(() => p.remove(), 3200);
+            }
+        }
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.__toastT);
+            window.__toastT = setTimeout(() => box.classList.add('hidden'), 2500);
+        }
+        function copyRecap() {
+            const text = `REKAP NAHWU-CRAFT (JALAN KULINER NAHWU 30 LEVEL)\nNama: ${save.name || 'Koki Nahwu'}\nKelas: ${save.cls || 'MTs'}\nKedai Selesai: ${getCompletedCount()}/30\nTotal Bintang: ${getTotalStars()}/90\nKoin: ${save.coins} | Permata: ${save.gems}`;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Rekap berhasil disalin!'); }
+            catch (e) { showToast('Gagal menyalin rekap.'); }
+            ta.remove();
+        }
+
+        loadSave();
+    </script>
+</body>
+</html>
